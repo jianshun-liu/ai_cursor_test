@@ -1,0 +1,19 @@
+Hello and welcome. In the next four minutes, I will introduce the Risk Valuation Troubleshooter: a proof of concept that uses AI agents to investigate production issues in our capital markets risk pricing engines, turning hours of manual digging into minutes.
+
+Troubleshooting in production is hard. A single price travels through source systems, staging tables, configuration, pricing code, and result tables. That trail is spread across Snowflake, Sequel Server, S A P Hana, and more than ten code repositories. When a number looks wrong, a business analyst usually waits for a developer, or rebuilds the trail by hand. And a run that reports success is not always a clean run.
+
+Our approach pairs GitHub Copilot agents with a local retrieval augmented generation engine. It indexes eleven repositories of Java, C sharp, Sequel, and configuration files. It combines semantic and keyword search, so exact table and column names are never missed. Specialized agents for V S C, Prism, and other systems follow a disciplined playbook. Database access is read-only, every query is shown on screen, and every claim is marked as confirmed or inferred.
+
+Let's see it in action. A business analyst asks: show me the latest two run I Ds for the V S C Bond floating rate note engine, with an effective date of December fourth, twenty twenty-six, and check both runs for any potential discrepancies.
+
+The agent confirms the engine's configuration and result table from the codebase, then finds the two latest runs in the application log. Both report success, with no errors. A quick check would stop here, but the agent keeps going. The position log shows three holdings were never priced, because their calendars are blank in staging, even though the run log reports zero failed positions.
+
+Next, it compares the two result sets. All one hundred and sixty-three holdings appear in both runs, yet one hundred and fifty of them have different values. Prices barely move, while interest rate and credit spread sensitivities shift more. To find out why, it compares every input snapshot. Positions, bond quotes, cash flows, and curves are identical. When one difference turns out to be only row ordering, the agent excludes it and tests again. What remains are six refreshed interest rate fixings for December fourth.
+
+The verdict: the blank calendars are a confirmed cause of the unpriced holdings, and the refreshed fixings are the likely driver of the differences, clearly labeled as an inference. It closes with concrete next steps.
+
+The second demo is about knowledge, not an incident. The analyst asks: now please tell me how M B S is working in Prism. Prism is a legacy system with little current documentation, so this question would normally need a senior developer.
+
+The Prism troubleshooter follows the real runtime path. It confirms that the M B S engine always uses one controller and prices locally, without Numerix. It shows how the bond staging procedure selects Canadian mortgage pools, and flags an important exception: positions linked to the retired Seedor rate are rerouted to the bond engine. Then it explains the model in plain English: thirty-five years of monthly cash flows, with prepayment and liquidation assumptions, discounted on the Canada Mortgage Bond curve plus a spread. It finishes with a lineage diagram, citing the exact stored procedures as evidence.
+
+To sum up, the troubleshooter gives business analysts self-service access to production knowledge. It is grounded in our own code and data, transparent at every step, and safe by design. It does not stop at a success flag; it keeps digging until the evidence is clear. That cuts investigation time from hours to minutes and frees developers for other work. Thank you for watching.

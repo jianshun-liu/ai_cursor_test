@@ -1,0 +1,5737 @@
+{
+  "generated_at": "2026-12-10T03:15:12+00:00",
+  "voice": {
+    "id": "voc_zfmet35ejnr9",
+    "name": "Elliot",
+    "model": "breeze-tts-2",
+    "language_code": "en",
+    "speed": 1.0
+  },
+  "audio": "narration_demo.mp3",
+  "audio_format": "mp3_44100_128",
+  "duration": 253.42,
+  "word_count": 618,
+  "text": "Hello and welcome. In the next four minutes, I will introduce the Risk Valuation Troubleshooter: a proof of concept that uses AI agents to investigate production issues in our capital markets risk pricing engines, turning hours of manual digging into minutes.\n\nTroubleshooting in production is hard. A single price travels through source systems, staging tables, configuration, pricing code, and result tables. That trail is spread across Snowflake, Sequel Server, S A P Hana, and more than ten code repositories. When a number looks wrong, a business analyst usually waits for a developer, or rebuilds the trail by hand. And a run that reports success is not always a clean run.\n\nOur approach pairs GitHub Copilot agents with a local retrieval augmented generation engine. It indexes eleven repositories of Java, C sharp, Sequel, and configuration files. It combines semantic and keyword search, so exact table and column names are never missed. Specialized agents for V S C, Prism, and other systems follow a disciplined playbook. Database access is read-only, every query is shown on screen, and every claim is marked as confirmed or inferred.\n\nLet's see it in action. A business analyst asks: show me the latest two run I Ds for the V S C Bond floating rate note engine, with an effective date of December fourth, twenty twenty-six, and check both runs for any potential discrepancies.\n\nThe agent confirms the engine's configuration and result table from the codebase, then finds the two latest runs in the application log. Both report success, with no errors. A quick check would stop here, but the agent keeps going. The position log shows three holdings were never priced, because their calendars are blank in staging, even though the run log reports zero failed positions.\n\nNext, it compares the two result sets. All one hundred and sixty-three holdings appear in both runs, yet one hundred and fifty of them have different values. Prices barely move, while interest rate and credit spread sensitivities shift more. To find out why, it compares every input snapshot. Positions, bond quotes, cash flows, and curves are identical. When one difference turns out to be only row ordering, the agent excludes it and tests again. What remains are six refreshed interest rate fixings for December fourth.\n\nThe verdict: the blank calendars are a confirmed cause of the unpriced holdings, and the refreshed fixings are the likely driver of the differences, clearly labeled as an inference. It closes with concrete next steps.\n\nThe second demo is about knowledge, not an incident. The analyst asks: now please tell me how M B S is working in Prism. Prism is a legacy system with little current documentation, so this question would normally need a senior developer.\n\nThe Prism troubleshooter follows the real runtime path. It confirms that the M B S engine always uses one controller and prices locally, without Numerix. It shows how the bond staging procedure selects Canadian mortgage pools, and flags an important exception: positions linked to the retired Seedor rate are rerouted to the bond engine. Then it explains the model in plain English: thirty-five years of monthly cash flows, with prepayment and liquidation assumptions, discounted on the Canada Mortgage Bond curve plus a spread. It finishes with a lineage diagram, citing the exact stored procedures as evidence.\n\nTo sum up, the troubleshooter gives business analysts self-service access to production knowledge. It is grounded in our own code and data, transparent at every step, and safe by design. It does not stop at a success flag; it keeps digging until the evidence is clear. That cuts investigation time from hours to minutes and frees developers for other work. Thank you for watching.",
+  "chunks": [
+    {
+      "index": 0,
+      "chars": 679,
+      "paragraphs": [
+        0,
+        1
+      ],
+      "start": 0.0,
+      "duration": 44.24,
+      "end": 44.24
+    },
+    {
+      "index": 1,
+      "chars": 708,
+      "paragraphs": [
+        2,
+        3
+      ],
+      "start": 44.94,
+      "duration": 48.08,
+      "end": 93.02
+    },
+    {
+      "index": 2,
+      "chars": 913,
+      "paragraphs": [
+        4,
+        5
+      ],
+      "start": 93.72,
+      "duration": 63.04,
+      "end": 156.76
+    },
+    {
+      "index": 3,
+      "chars": 456,
+      "paragraphs": [
+        6,
+        7
+      ],
+      "start": 157.46,
+      "duration": 29.68,
+      "end": 187.14
+    },
+    {
+      "index": 4,
+      "chars": 612,
+      "paragraphs": [
+        8
+      ],
+      "start": 187.84,
+      "duration": 40.0,
+      "end": 227.84
+    },
+    {
+      "index": 5,
+      "chars": 380,
+      "paragraphs": [
+        9
+      ],
+      "start": 228.54,
+      "duration": 24.88,
+      "end": 253.42
+    }
+  ],
+  "paragraphs": [
+    {
+      "index": 0,
+      "text": "Hello and welcome. In the next four minutes, I will introduce the Risk Valuation Troubleshooter: a proof of concept that uses AI agents to investigate production issues in our capital markets risk pricing engines, turning hours of manual digging into minutes.",
+      "start": 0.0,
+      "end": 15.679
+    },
+    {
+      "index": 1,
+      "text": "Troubleshooting in production is hard. A single price travels through source systems, staging tables, configuration, pricing code, and result tables. That trail is spread across Snowflake, Sequel Server, S A P Hana, and more than ten code repositories. When a number looks wrong, a business analyst usually waits for a developer, or rebuilds the trail by hand. And a run that reports success is not always a clean run.",
+      "start": 16.699,
+      "end": 44.114
+    },
+    {
+      "index": 2,
+      "text": "Our approach pairs GitHub Copilot agents with a local retrieval augmented generation engine. It indexes eleven repositories of Java, C sharp, Sequel, and configuration files. It combines semantic and keyword search, so exact table and column names are never missed. Specialized agents for V S C, Prism, and other systems follow a disciplined playbook. Database access is read-only, every query is shown on screen, and every claim is marked as confirmed or inferred.",
+      "start": 44.94,
+      "end": 77.131
+    },
+    {
+      "index": 3,
+      "text": "Let's see it in action. A business analyst asks: show me the latest two run I Ds for the V S C Bond floating rate note engine, with an effective date of December fourth, twenty twenty-six, and check both runs for any potential discrepancies.",
+      "start": 77.912,
+      "end": 92.586
+    },
+    {
+      "index": 4,
+      "text": "The agent confirms the engine's configuration and result table from the codebase, then finds the two latest runs in the application log. Both report success, with no errors. A quick check would stop here, but the agent keeps going. The position log shows three holdings were never priced, because their calendars are blank in staging, even though the run log reports zero failed positions.",
+      "start": 93.72,
+      "end": 118.743
+    },
+    {
+      "index": 5,
+      "text": "Next, it compares the two result sets. All one hundred and sixty-three holdings appear in both runs, yet one hundred and fifty of them have different values. Prices barely move, while interest rate and credit spread sensitivities shift more. To find out why, it compares every input snapshot. Positions, bond quotes, cash flows, and curves are identical. When one difference turns out to be only row ordering, the agent excludes it and tests again. What remains are six refreshed interest rate fixings for December fourth.",
+      "start": 119.798,
+      "end": 156.76
+    },
+    {
+      "index": 6,
+      "text": "The verdict: the blank calendars are a confirmed cause of the unpriced holdings, and the refreshed fixings are the likely driver of the differences, clearly labeled as an inference. It closes with concrete next steps.",
+      "start": 157.46,
+      "end": 170.771
+    },
+    {
+      "index": 7,
+      "text": "The second demo is about knowledge, not an incident. The analyst asks: now please tell me how M B S is working in Prism. Prism is a legacy system with little current documentation, so this question would normally need a senior developer.",
+      "start": 171.235,
+      "end": 187.018
+    },
+    {
+      "index": 8,
+      "text": "The Prism troubleshooter follows the real runtime path. It confirms that the M B S engine always uses one controller and prices locally, without Numerix. It shows how the bond staging procedure selects Canadian mortgage pools, and flags an important exception: positions linked to the retired Seedor rate are rerouted to the bond engine. Then it explains the model in plain English: thirty-five years of monthly cash flows, with prepayment and liquidation assumptions, discounted on the Canada Mortgage Bond curve plus a spread. It finishes with a lineage diagram, citing the exact stored procedures as evidence.",
+      "start": 187.84,
+      "end": 227.49
+    },
+    {
+      "index": 9,
+      "text": "To sum up, the troubleshooter gives business analysts self-service access to production knowledge. It is grounded in our own code and data, transparent at every step, and safe by design. It does not stop at a success flag; it keeps digging until the evidence is clear. That cuts investigation time from hours to minutes and frees developers for other work. Thank you for watching.",
+      "start": 228.54,
+      "end": 253.302
+    }
+  ],
+  "sentences": [
+    {
+      "index": 0,
+      "text": "Hello and welcome.",
+      "start": 0.0,
+      "end": 0.944
+    },
+    {
+      "index": 1,
+      "text": "In the next four minutes, I will introduce the Risk Valuation Troubleshooter: a proof of concept that uses AI agents to investigate production issues in our capital markets risk pricing engines, turning hours of manual digging into minutes.",
+      "start": 1.414,
+      "end": 15.679
+    },
+    {
+      "index": 2,
+      "text": "Troubleshooting in production is hard.",
+      "start": 16.699,
+      "end": 18.493
+    },
+    {
+      "index": 3,
+      "text": "A single price travels through source systems, staging tables, configuration, pricing code, and result tables.",
+      "start": 18.9,
+      "end": 26.1
+    },
+    {
+      "index": 4,
+      "text": "That trail is spread across Snowflake, Sequel Server, S A P Hana, and more than ten code repositories.",
+      "start": 26.898,
+      "end": 33.304
+    },
+    {
+      "index": 5,
+      "text": "When a number looks wrong, a business analyst usually waits for a developer, or rebuilds the trail by hand.",
+      "start": 34.181,
+      "end": 40.37
+    },
+    {
+      "index": 6,
+      "text": "And a run that reports success is not always a clean run.",
+      "start": 40.878,
+      "end": 44.114
+    },
+    {
+      "index": 7,
+      "text": "Our approach pairs GitHub Copilot agents with a local retrieval augmented generation engine.",
+      "start": 44.94,
+      "end": 50.191
+    },
+    {
+      "index": 8,
+      "text": "It indexes eleven repositories of Java, C sharp, Sequel, and configuration files.",
+      "start": 50.634,
+      "end": 56.567
+    },
+    {
+      "index": 9,
+      "text": "It combines semantic and keyword search, so exact table and column names are never missed.",
+      "start": 57.223,
+      "end": 62.7
+    },
+    {
+      "index": 10,
+      "text": "Specialized agents for V S C, Prism, and other systems follow a disciplined playbook.",
+      "start": 63.512,
+      "end": 68.94
+    },
+    {
+      "index": 11,
+      "text": "Database access is read-only, every query is shown on screen, and every claim is marked as confirmed or inferred.",
+      "start": 69.676,
+      "end": 77.131
+    },
+    {
+      "index": 12,
+      "text": "Let's see it in action.",
+      "start": 77.912,
+      "end": 78.969
+    },
+    {
+      "index": 13,
+      "text": "A business analyst asks: show me the latest two run I Ds for the V S C Bond floating rate note engine, with an effective date of December fourth, twenty twenty-six, and check both runs for any potential discrepancies.",
+      "start": 79.644,
+      "end": 92.586
+    },
+    {
+      "index": 14,
+      "text": "The agent confirms the engine's configuration and result table from the codebase, then finds the two latest runs in the application log.",
+      "start": 93.72,
+      "end": 101.832
+    },
+    {
+      "index": 15,
+      "text": "Both report success, with no errors.",
+      "start": 102.542,
+      "end": 104.914
+    },
+    {
+      "index": 16,
+      "text": "A quick check would stop here, but the agent keeps going.",
+      "start": 105.729,
+      "end": 109.023
+    },
+    {
+      "index": 17,
+      "text": "The position log shows three holdings were never priced, because their calendars are blank in staging, even though the run log reports zero failed positions.",
+      "start": 109.885,
+      "end": 118.743
+    },
+    {
+      "index": 18,
+      "text": "Next, it compares the two result sets.",
+      "start": 119.798,
+      "end": 122.179
+    },
+    {
+      "index": 19,
+      "text": "All one hundred and sixty-three holdings appear in both runs, yet one hundred and fifty of them have different values.",
+      "start": 122.897,
+      "end": 129.269
+    },
+    {
+      "index": 20,
+      "text": "Prices barely move, while interest rate and credit spread sensitivities shift more.",
+      "start": 130.263,
+      "end": 135.066
+    },
+    {
+      "index": 21,
+      "text": "To find out why, it compares every input snapshot.",
+      "start": 136.227,
+      "end": 139.732
+    },
+    {
+      "index": 22,
+      "text": "Positions, bond quotes, cash flows, and curves are identical.",
+      "start": 140.676,
+      "end": 144.814
+    },
+    {
+      "index": 23,
+      "text": "When one difference turns out to be only row ordering, the agent excludes it and tests again.",
+      "start": 145.875,
+      "end": 151.238
+    },
+    {
+      "index": 24,
+      "text": "What remains are six refreshed interest rate fixings for December fourth.",
+      "start": 152.683,
+      "end": 156.76
+    },
+    {
+      "index": 25,
+      "text": "The verdict: the blank calendars are a confirmed cause of the unpriced holdings, and the refreshed fixings are the likely driver of the differences, clearly labeled as an inference.",
+      "start": 157.46,
+      "end": 167.946
+    },
+    {
+      "index": 26,
+      "text": "It closes with concrete next steps.",
+      "start": 168.614,
+      "end": 170.771
+    },
+    {
+      "index": 27,
+      "text": "The second demo is about knowledge, not an incident.",
+      "start": 171.235,
+      "end": 174.49
+    },
+    {
+      "index": 28,
+      "text": "The analyst asks: now please tell me how M B S is working in Prism.",
+      "start": 175.263,
+      "end": 179.541
+    },
+    {
+      "index": 29,
+      "text": "Prism is a legacy system with little current documentation, so this question would normally need a senior developer.",
+      "start": 180.552,
+      "end": 187.018
+    },
+    {
+      "index": 30,
+      "text": "The Prism troubleshooter follows the real runtime path.",
+      "start": 187.84,
+      "end": 191.287
+    },
+    {
+      "index": 31,
+      "text": "It confirms that the M B S engine always uses one controller and prices locally, without Numerix.",
+      "start": 191.693,
+      "end": 198.343
+    },
+    {
+      "index": 32,
+      "text": "It shows how the bond staging procedure selects Canadian mortgage pools, and flags an important exception: positions linked to the retired Seedor rate are rerouted to the bond engine.",
+      "start": 199.046,
+      "end": 209.839
+    },
+    {
+      "index": 33,
+      "text": "Then it explains the model in plain English: thirty-five years of monthly cash flows, with prepayment and liquidation assumptions, discounted on the Canada Mortgage Bond curve plus a spread.",
+      "start": 210.611,
+      "end": 222.036
+    },
+    {
+      "index": 34,
+      "text": "It finishes with a lineage diagram, citing the exact stored procedures as evidence.",
+      "start": 222.912,
+      "end": 227.49
+    },
+    {
+      "index": 35,
+      "text": "To sum up, the troubleshooter gives business analysts self-service access to production knowledge.",
+      "start": 228.54,
+      "end": 234.135
+    },
+    {
+      "index": 36,
+      "text": "It is grounded in our own code and data, transparent at every step, and safe by design.",
+      "start": 234.58,
+      "end": 240.606
+    },
+    {
+      "index": 37,
+      "text": "It does not stop at a success flag; it keeps digging until the evidence is clear.",
+      "start": 241.248,
+      "end": 245.892
+    },
+    {
+      "index": 38,
+      "text": "That cuts investigation time from hours to minutes and frees developers for other work.",
+      "start": 246.643,
+      "end": 251.727
+    },
+    {
+      "index": 39,
+      "text": "Thank you for watching.",
+      "start": 252.398,
+      "end": 253.302
+    }
+  ],
+  "subtitles": [
+    {
+      "index": 0,
+      "text": "Hello and welcome. In the next four minutes,",
+      "start": 0.0,
+      "end": 2.5
+    },
+    {
+      "index": 1,
+      "text": "I will introduce the Risk Valuation Troubleshooter:",
+      "start": 2.721,
+      "end": 5.659
+    },
+    {
+      "index": 2,
+      "text": "a proof of concept that uses AI agents to investigate production issues in our capital",
+      "start": 6.084,
+      "end": 11.206
+    },
+    {
+      "index": 3,
+      "text": "markets risk pricing engines, turning hours of manual digging into minutes.",
+      "start": 11.206,
+      "end": 15.679
+    },
+    {
+      "index": 4,
+      "text": "Troubleshooting in production is hard. A single price travels through source systems,",
+      "start": 16.699,
+      "end": 21.249
+    },
+    {
+      "index": 5,
+      "text": "staging tables, configuration, pricing code, and result tables.",
+      "start": 21.6,
+      "end": 26.1
+    },
+    {
+      "index": 6,
+      "text": "That trail is spread across Snowflake, Sequel Server, S A P Hana,",
+      "start": 26.898,
+      "end": 31.24
+    },
+    {
+      "index": 7,
+      "text": "and more than ten code repositories. When a number looks wrong,",
+      "start": 31.415,
+      "end": 35.372
+    },
+    {
+      "index": 8,
+      "text": "a business analyst usually waits for a developer, or rebuilds the trail by hand.",
+      "start": 35.564,
+      "end": 40.37
+    },
+    {
+      "index": 9,
+      "text": "And a run that reports success is not always a clean run.",
+      "start": 40.878,
+      "end": 44.114
+    },
+    {
+      "index": 10,
+      "text": "Our approach pairs GitHub Copilot agents with a local retrieval augmented generation",
+      "start": 44.94,
+      "end": 49.736
+    },
+    {
+      "index": 11,
+      "text": "engine. It indexes eleven repositories of Java, C sharp, Sequel, and configuration files.",
+      "start": 49.736,
+      "end": 56.567
+    },
+    {
+      "index": 12,
+      "text": "It combines semantic and keyword search, so exact table and column names are never missed.",
+      "start": 57.223,
+      "end": 62.7
+    },
+    {
+      "index": 13,
+      "text": "Specialized agents for V S C, Prism, and other systems follow a disciplined playbook.",
+      "start": 63.512,
+      "end": 68.94
+    },
+    {
+      "index": 14,
+      "text": "Database access is read-only, every query is shown on screen,",
+      "start": 69.676,
+      "end": 73.852
+    },
+    {
+      "index": 15,
+      "text": "and every claim is marked as confirmed or inferred.",
+      "start": 74.073,
+      "end": 77.131
+    },
+    {
+      "index": 16,
+      "text": "Let's see it in action. A business analyst asks:",
+      "start": 77.912,
+      "end": 81.171
+    },
+    {
+      "index": 17,
+      "text": "show me the latest two run I Ds for the V S C Bond floating rate note engine,",
+      "start": 81.597,
+      "end": 86.109
+    },
+    {
+      "index": 18,
+      "text": "with an effective date of December fourth, twenty twenty-six,",
+      "start": 86.446,
+      "end": 89.671
+    },
+    {
+      "index": 19,
+      "text": "and check both runs for any potential discrepancies.",
+      "start": 89.965,
+      "end": 92.586
+    },
+    {
+      "index": 20,
+      "text": "The agent confirms the engine's configuration and result table from the codebase,",
+      "start": 93.72,
+      "end": 98.285
+    },
+    {
+      "index": 21,
+      "text": "then finds the two latest runs in the application log. Both report success,",
+      "start": 98.731,
+      "end": 104.017
+    },
+    {
+      "index": 22,
+      "text": "with no errors. A quick check would stop here, but the agent keeps going.",
+      "start": 104.039,
+      "end": 109.023
+    },
+    {
+      "index": 23,
+      "text": "The position log shows three holdings were never priced,",
+      "start": 109.885,
+      "end": 112.846
+    },
+    {
+      "index": 24,
+      "text": "because their calendars are blank in staging,",
+      "start": 113.219,
+      "end": 115.32
+    },
+    {
+      "index": 25,
+      "text": "even though the run log reports zero failed positions.",
+      "start": 115.697,
+      "end": 118.743
+    },
+    {
+      "index": 26,
+      "text": "Next, it compares the two result sets.",
+      "start": 119.798,
+      "end": 122.179
+    },
+    {
+      "index": 27,
+      "text": "All one hundred and sixty-three holdings appear in both runs,",
+      "start": 122.897,
+      "end": 126.188
+    },
+    {
+      "index": 28,
+      "text": "yet one hundred and fifty of them have different values. Prices barely move,",
+      "start": 126.686,
+      "end": 131.59
+    },
+    {
+      "index": 29,
+      "text": "while interest rate and credit spread sensitivities shift more. To find out why,",
+      "start": 131.784,
+      "end": 137.32
+    },
+    {
+      "index": 30,
+      "text": "it compares every input snapshot. Positions, bond quotes, cash flows,",
+      "start": 137.418,
+      "end": 143.24
+    },
+    {
+      "index": 31,
+      "text": "and curves are identical. When one difference turns out to be only row ordering,",
+      "start": 143.32,
+      "end": 148.622
+    },
+    {
+      "index": 32,
+      "text": "the agent excludes it and tests again.",
+      "start": 149.003,
+      "end": 151.238
+    },
+    {
+      "index": 33,
+      "text": "What remains are six refreshed interest rate fixings for December fourth.",
+      "start": 152.683,
+      "end": 156.76
+    },
+    {
+      "index": 34,
+      "text": "The verdict: the blank calendars are a confirmed cause of the unpriced holdings,",
+      "start": 157.46,
+      "end": 162.084
+    },
+    {
+      "index": 35,
+      "text": "and the refreshed fixings are the likely driver of the differences,",
+      "start": 162.256,
+      "end": 165.87
+    },
+    {
+      "index": 36,
+      "text": "clearly labeled as an inference. It closes with concrete next steps.",
+      "start": 166.341,
+      "end": 170.771
+    },
+    {
+      "index": 37,
+      "text": "The second demo is about knowledge, not an incident. The analyst asks:",
+      "start": 171.235,
+      "end": 176.304
+    },
+    {
+      "index": 38,
+      "text": "now please tell me how M B S is working in Prism.",
+      "start": 176.566,
+      "end": 179.541
+    },
+    {
+      "index": 39,
+      "text": "Prism is a legacy system with little current documentation,",
+      "start": 180.552,
+      "end": 183.734
+    },
+    {
+      "index": 40,
+      "text": "so this question would normally need a senior developer.",
+      "start": 184.237,
+      "end": 187.018
+    },
+    {
+      "index": 41,
+      "text": "The Prism troubleshooter follows the real runtime path.",
+      "start": 187.84,
+      "end": 191.287
+    },
+    {
+      "index": 42,
+      "text": "It confirms that the M B S engine always uses one controller and prices locally,",
+      "start": 191.693,
+      "end": 197.166
+    },
+    {
+      "index": 43,
+      "text": "without Numerix. It shows how the bond staging procedure selects Canadian mortgage pools,",
+      "start": 197.413,
+      "end": 203.059
+    },
+    {
+      "index": 44,
+      "text": "and flags an important exception:",
+      "start": 203.281,
+      "end": 205.146
+    },
+    {
+      "index": 45,
+      "text": "positions linked to the retired Seedor rate are rerouted to the bond engine.",
+      "start": 205.791,
+      "end": 209.839
+    },
+    {
+      "index": 46,
+      "text": "Then it explains the model in plain English: thirty-five years of monthly cash flows,",
+      "start": 210.611,
+      "end": 215.84
+    },
+    {
+      "index": 47,
+      "text": "with prepayment and liquidation assumptions,",
+      "start": 216.1,
+      "end": 218.177
+    },
+    {
+      "index": 48,
+      "text": "discounted on the Canada Mortgage Bond curve plus a spread.",
+      "start": 218.825,
+      "end": 222.036
+    },
+    {
+      "index": 49,
+      "text": "It finishes with a lineage diagram, citing the exact stored procedures as evidence.",
+      "start": 222.912,
+      "end": 227.49
+    },
+    {
+      "index": 50,
+      "text": "To sum up,",
+      "start": 228.54,
+      "end": 229.189
+    },
+    {
+      "index": 51,
+      "text": "the troubleshooter gives business analysts self-service access to production knowledge.",
+      "start": 229.466,
+      "end": 234.135
+    },
+    {
+      "index": 52,
+      "text": "It is grounded in our own code and data, transparent at every step, and safe by design.",
+      "start": 234.58,
+      "end": 240.606
+    },
+    {
+      "index": 53,
+      "text": "It does not stop at a success flag; it keeps digging until the evidence is clear.",
+      "start": 241.248,
+      "end": 245.892
+    },
+    {
+      "index": 54,
+      "text": "That cuts investigation time from hours to minutes and frees developers for other work.",
+      "start": 246.643,
+      "end": 251.727
+    },
+    {
+      "index": 55,
+      "text": "Thank you for watching.",
+      "start": 252.398,
+      "end": 253.302
+    }
+  ],
+  "words": [
+    {
+      "index": 0,
+      "word": "Hello",
+      "start": 0.0,
+      "end": 0.365,
+      "punctuation": false
+    },
+    {
+      "index": 1,
+      "word": "and",
+      "start": 0.365,
+      "end": 0.566,
+      "punctuation": false
+    },
+    {
+      "index": 2,
+      "word": "welcome",
+      "start": 0.566,
+      "end": 0.944,
+      "punctuation": false
+    },
+    {
+      "index": 3,
+      "word": ".",
+      "start": 0.944,
+      "end": 1.414,
+      "punctuation": true
+    },
+    {
+      "index": 4,
+      "word": "In",
+      "start": 1.414,
+      "end": 1.576,
+      "punctuation": false
+    },
+    {
+      "index": 5,
+      "word": "the",
+      "start": 1.576,
+      "end": 1.629,
+      "punctuation": false
+    },
+    {
+      "index": 6,
+      "word": "next",
+      "start": 1.629,
+      "end": 1.878,
+      "punctuation": false
+    },
+    {
+      "index": 7,
+      "word": "four",
+      "start": 1.878,
+      "end": 2.17,
+      "punctuation": false
+    },
+    {
+      "index": 8,
+      "word": "minutes",
+      "start": 2.17,
+      "end": 2.5,
+      "punctuation": false
+    },
+    {
+      "index": 9,
+      "word": ",",
+      "start": 2.5,
+      "end": 2.721,
+      "punctuation": true
+    },
+    {
+      "index": 10,
+      "word": "I",
+      "start": 2.721,
+      "end": 2.934,
+      "punctuation": false
+    },
+    {
+      "index": 11,
+      "word": "will",
+      "start": 2.934,
+      "end": 3.109,
+      "punctuation": false
+    },
+    {
+      "index": 12,
+      "word": "introduce",
+      "start": 3.109,
+      "end": 3.68,
+      "punctuation": false
+    },
+    {
+      "index": 13,
+      "word": "the",
+      "start": 3.68,
+      "end": 3.89,
+      "punctuation": false
+    },
+    {
+      "index": 14,
+      "word": "Risk",
+      "start": 3.89,
+      "end": 4.239,
+      "punctuation": false
+    },
+    {
+      "index": 15,
+      "word": "Valuation",
+      "start": 4.239,
+      "end": 4.817,
+      "punctuation": false
+    },
+    {
+      "index": 16,
+      "word": "Troubleshooter",
+      "start": 4.817,
+      "end": 5.659,
+      "punctuation": false
+    },
+    {
+      "index": 17,
+      "word": ":",
+      "start": 5.659,
+      "end": 6.084,
+      "punctuation": true
+    },
+    {
+      "index": 18,
+      "word": "a",
+      "start": 6.084,
+      "end": 6.276,
+      "punctuation": false
+    },
+    {
+      "index": 19,
+      "word": "proof",
+      "start": 6.276,
+      "end": 6.505,
+      "punctuation": false
+    },
+    {
+      "index": 20,
+      "word": "of",
+      "start": 6.505,
+      "end": 6.709,
+      "punctuation": false
+    },
+    {
+      "index": 21,
+      "word": "concept",
+      "start": 6.709,
+      "end": 7.28,
+      "punctuation": false
+    },
+    {
+      "index": 22,
+      "word": "that",
+      "start": 7.28,
+      "end": 7.417,
+      "punctuation": false
+    },
+    {
+      "index": 23,
+      "word": "uses",
+      "start": 7.417,
+      "end": 7.787,
+      "punctuation": false
+    },
+    {
+      "index": 24,
+      "word": "AI",
+      "start": 7.787,
+      "end": 8.309,
+      "punctuation": false
+    },
+    {
+      "index": 25,
+      "word": "agents",
+      "start": 8.309,
+      "end": 8.678,
+      "punctuation": false
+    },
+    {
+      "index": 26,
+      "word": "to",
+      "start": 8.678,
+      "end": 9.014,
+      "punctuation": false
+    },
+    {
+      "index": 27,
+      "word": "investigate",
+      "start": 9.014,
+      "end": 9.608,
+      "punctuation": false
+    },
+    {
+      "index": 28,
+      "word": "production",
+      "start": 9.608,
+      "end": 10.08,
+      "punctuation": false
+    },
+    {
+      "index": 29,
+      "word": "issues",
+      "start": 10.08,
+      "end": 10.484,
+      "punctuation": false
+    },
+    {
+      "index": 30,
+      "word": "in",
+      "start": 10.484,
+      "end": 10.641,
+      "punctuation": false
+    },
+    {
+      "index": 31,
+      "word": "our",
+      "start": 10.641,
+      "end": 10.789,
+      "punctuation": false
+    },
+    {
+      "index": 32,
+      "word": "capital",
+      "start": 10.789,
+      "end": 11.206,
+      "punctuation": false
+    },
+    {
+      "index": 33,
+      "word": "markets",
+      "start": 11.206,
+      "end": 11.57,
+      "punctuation": false
+    },
+    {
+      "index": 34,
+      "word": "risk",
+      "start": 11.57,
+      "end": 11.976,
+      "punctuation": false
+    },
+    {
+      "index": 35,
+      "word": "pricing",
+      "start": 11.976,
+      "end": 12.329,
+      "punctuation": false
+    },
+    {
+      "index": 36,
+      "word": "engines",
+      "start": 12.329,
+      "end": 12.754,
+      "punctuation": false
+    },
+    {
+      "index": 37,
+      "word": ",",
+      "start": 12.754,
+      "end": 13.241,
+      "punctuation": true
+    },
+    {
+      "index": 38,
+      "word": "turning",
+      "start": 13.241,
+      "end": 13.587,
+      "punctuation": false
+    },
+    {
+      "index": 39,
+      "word": "hours",
+      "start": 13.587,
+      "end": 14.013,
+      "punctuation": false
+    },
+    {
+      "index": 40,
+      "word": "of",
+      "start": 14.013,
+      "end": 14.213,
+      "punctuation": false
+    },
+    {
+      "index": 41,
+      "word": "manual",
+      "start": 14.213,
+      "end": 14.634,
+      "punctuation": false
+    },
+    {
+      "index": 42,
+      "word": "digging",
+      "start": 14.634,
+      "end": 14.999,
+      "punctuation": false
+    },
+    {
+      "index": 43,
+      "word": "into",
+      "start": 14.999,
+      "end": 15.31,
+      "punctuation": false
+    },
+    {
+      "index": 44,
+      "word": "minutes",
+      "start": 15.31,
+      "end": 15.679,
+      "punctuation": false
+    },
+    {
+      "index": 45,
+      "word": ".",
+      "start": 15.679,
+      "end": 16.699,
+      "punctuation": true
+    },
+    {
+      "index": 46,
+      "word": "Troubleshooting",
+      "start": 16.699,
+      "end": 17.287,
+      "punctuation": false
+    },
+    {
+      "index": 47,
+      "word": "in",
+      "start": 17.287,
+      "end": 17.499,
+      "punctuation": false
+    },
+    {
+      "index": 48,
+      "word": "production",
+      "start": 17.499,
+      "end": 17.886,
+      "punctuation": false
+    },
+    {
+      "index": 49,
+      "word": "is",
+      "start": 17.886,
+      "end": 18.08,
+      "punctuation": false
+    },
+    {
+      "index": 50,
+      "word": "hard",
+      "start": 18.08,
+      "end": 18.493,
+      "punctuation": false
+    },
+    {
+      "index": 51,
+      "word": ".",
+      "start": 18.493,
+      "end": 18.9,
+      "punctuation": true
+    },
+    {
+      "index": 52,
+      "word": "A",
+      "start": 18.9,
+      "end": 19.115,
+      "punctuation": false
+    },
+    {
+      "index": 53,
+      "word": "single",
+      "start": 19.115,
+      "end": 19.434,
+      "punctuation": false
+    },
+    {
+      "index": 54,
+      "word": "price",
+      "start": 19.434,
+      "end": 19.835,
+      "punctuation": false
+    },
+    {
+      "index": 55,
+      "word": "travels",
+      "start": 19.835,
+      "end": 20.21,
+      "punctuation": false
+    },
+    {
+      "index": 56,
+      "word": "through",
+      "start": 20.21,
+      "end": 20.508,
+      "punctuation": false
+    },
+    {
+      "index": 57,
+      "word": "source",
+      "start": 20.508,
+      "end": 20.855,
+      "punctuation": false
+    },
+    {
+      "index": 58,
+      "word": "systems",
+      "start": 20.855,
+      "end": 21.249,
+      "punctuation": false
+    },
+    {
+      "index": 59,
+      "word": ",",
+      "start": 21.249,
+      "end": 21.6,
+      "punctuation": true
+    },
+    {
+      "index": 60,
+      "word": "staging",
+      "start": 21.6,
+      "end": 22.011,
+      "punctuation": false
+    },
+    {
+      "index": 61,
+      "word": "tables",
+      "start": 22.011,
+      "end": 22.394,
+      "punctuation": false
+    },
+    {
+      "index": 62,
+      "word": ",",
+      "start": 22.394,
+      "end": 22.747,
+      "punctuation": true
+    },
+    {
+      "index": 63,
+      "word": "configuration",
+      "start": 22.747,
+      "end": 23.55,
+      "punctuation": false
+    },
+    {
+      "index": 64,
+      "word": ",",
+      "start": 23.55,
+      "end": 24.16,
+      "punctuation": true
+    },
+    {
+      "index": 65,
+      "word": "pricing",
+      "start": 24.16,
+      "end": 24.526,
+      "punctuation": false
+    },
+    {
+      "index": 66,
+      "word": "code",
+      "start": 24.526,
+      "end": 24.94,
+      "punctuation": false
+    },
+    {
+      "index": 67,
+      "word": ",",
+      "start": 24.94,
+      "end": 24.965,
+      "punctuation": true
+    },
+    {
+      "index": 68,
+      "word": "and",
+      "start": 24.965,
+      "end": 25.322,
+      "punctuation": false
+    },
+    {
+      "index": 69,
+      "word": "result",
+      "start": 25.322,
+      "end": 25.744,
+      "punctuation": false
+    },
+    {
+      "index": 70,
+      "word": "tables",
+      "start": 25.744,
+      "end": 26.1,
+      "punctuation": false
+    },
+    {
+      "index": 71,
+      "word": ".",
+      "start": 26.1,
+      "end": 26.898,
+      "punctuation": true
+    },
+    {
+      "index": 72,
+      "word": "That",
+      "start": 26.898,
+      "end": 27.196,
+      "punctuation": false
+    },
+    {
+      "index": 73,
+      "word": "trail",
+      "start": 27.196,
+      "end": 27.502,
+      "punctuation": false
+    },
+    {
+      "index": 74,
+      "word": "is",
+      "start": 27.502,
+      "end": 27.676,
+      "punctuation": false
+    },
+    {
+      "index": 75,
+      "word": "spread",
+      "start": 27.676,
+      "end": 27.896,
+      "punctuation": false
+    },
+    {
+      "index": 76,
+      "word": "across",
+      "start": 27.896,
+      "end": 28.314,
+      "punctuation": false
+    },
+    {
+      "index": 77,
+      "word": "Snowflake",
+      "start": 28.314,
+      "end": 28.877,
+      "punctuation": false
+    },
+    {
+      "index": 78,
+      "word": ",",
+      "start": 28.877,
+      "end": 29.101,
+      "punctuation": true
+    },
+    {
+      "index": 79,
+      "word": "Sequel",
+      "start": 29.101,
+      "end": 29.486,
+      "punctuation": false
+    },
+    {
+      "index": 80,
+      "word": "Server",
+      "start": 29.486,
+      "end": 29.911,
+      "punctuation": false
+    },
+    {
+      "index": 81,
+      "word": ",",
+      "start": 29.911,
+      "end": 30.078,
+      "punctuation": true
+    },
+    {
+      "index": 82,
+      "word": "S",
+      "start": 30.078,
+      "end": 30.452,
+      "punctuation": false
+    },
+    {
+      "index": 83,
+      "word": "A",
+      "start": 30.452,
+      "end": 30.631,
+      "punctuation": false
+    },
+    {
+      "index": 84,
+      "word": "P",
+      "start": 30.631,
+      "end": 30.823,
+      "punctuation": false
+    },
+    {
+      "index": 85,
+      "word": "Hana",
+      "start": 30.823,
+      "end": 31.24,
+      "punctuation": false
+    },
+    {
+      "index": 86,
+      "word": ",",
+      "start": 31.24,
+      "end": 31.415,
+      "punctuation": true
+    },
+    {
+      "index": 87,
+      "word": "and",
+      "start": 31.415,
+      "end": 31.623,
+      "punctuation": false
+    },
+    {
+      "index": 88,
+      "word": "more",
+      "start": 31.623,
+      "end": 31.84,
+      "punctuation": false
+    },
+    {
+      "index": 89,
+      "word": "than",
+      "start": 31.84,
+      "end": 31.964,
+      "punctuation": false
+    },
+    {
+      "index": 90,
+      "word": "ten",
+      "start": 31.964,
+      "end": 32.315,
+      "punctuation": false
+    },
+    {
+      "index": 91,
+      "word": "code",
+      "start": 32.315,
+      "end": 32.611,
+      "punctuation": false
+    },
+    {
+      "index": 92,
+      "word": "repositories",
+      "start": 32.611,
+      "end": 33.304,
+      "punctuation": false
+    },
+    {
+      "index": 93,
+      "word": ".",
+      "start": 33.304,
+      "end": 34.181,
+      "punctuation": true
+    },
+    {
+      "index": 94,
+      "word": "When",
+      "start": 34.181,
+      "end": 34.4,
+      "punctuation": false
+    },
+    {
+      "index": 95,
+      "word": "a",
+      "start": 34.4,
+      "end": 34.466,
+      "punctuation": false
+    },
+    {
+      "index": 96,
+      "word": "number",
+      "start": 34.466,
+      "end": 34.729,
+      "punctuation": false
+    },
+    {
+      "index": 97,
+      "word": "looks",
+      "start": 34.729,
+      "end": 34.969,
+      "punctuation": false
+    },
+    {
+      "index": 98,
+      "word": "wrong",
+      "start": 34.969,
+      "end": 35.372,
+      "punctuation": false
+    },
+    {
+      "index": 99,
+      "word": ",",
+      "start": 35.372,
+      "end": 35.564,
+      "punctuation": true
+    },
+    {
+      "index": 100,
+      "word": "a",
+      "start": 35.564,
+      "end": 35.857,
+      "punctuation": false
+    },
+    {
+      "index": 101,
+      "word": "business",
+      "start": 35.857,
+      "end": 36.224,
+      "punctuation": false
+    },
+    {
+      "index": 102,
+      "word": "analyst",
+      "start": 36.224,
+      "end": 36.657,
+      "punctuation": false
+    },
+    {
+      "index": 103,
+      "word": "usually",
+      "start": 36.657,
+      "end": 37.086,
+      "punctuation": false
+    },
+    {
+      "index": 104,
+      "word": "waits",
+      "start": 37.086,
+      "end": 37.387,
+      "punctuation": false
+    },
+    {
+      "index": 105,
+      "word": "for",
+      "start": 37.387,
+      "end": 37.568,
+      "punctuation": false
+    },
+    {
+      "index": 106,
+      "word": "a",
+      "start": 37.568,
+      "end": 37.682,
+      "punctuation": false
+    },
+    {
+      "index": 107,
+      "word": "developer",
+      "start": 37.682,
+      "end": 38.102,
+      "punctuation": false
+    },
+    {
+      "index": 108,
+      "word": ",",
+      "start": 38.102,
+      "end": 38.52,
+      "punctuation": true
+    },
+    {
+      "index": 109,
+      "word": "or",
+      "start": 38.52,
+      "end": 38.806,
+      "punctuation": false
+    },
+    {
+      "index": 110,
+      "word": "rebuilds",
+      "start": 38.806,
+      "end": 39.309,
+      "punctuation": false
+    },
+    {
+      "index": 111,
+      "word": "the",
+      "start": 39.309,
+      "end": 39.42,
+      "punctuation": false
+    },
+    {
+      "index": 112,
+      "word": "trail",
+      "start": 39.42,
+      "end": 39.753,
+      "punctuation": false
+    },
+    {
+      "index": 113,
+      "word": "by",
+      "start": 39.753,
+      "end": 39.958,
+      "punctuation": false
+    },
+    {
+      "index": 114,
+      "word": "hand",
+      "start": 39.958,
+      "end": 40.37,
+      "punctuation": false
+    },
+    {
+      "index": 115,
+      "word": ".",
+      "start": 40.37,
+      "end": 40.878,
+      "punctuation": true
+    },
+    {
+      "index": 116,
+      "word": "And",
+      "start": 40.878,
+      "end": 41.073,
+      "punctuation": false
+    },
+    {
+      "index": 117,
+      "word": "a",
+      "start": 41.073,
+      "end": 41.176,
+      "punctuation": false
+    },
+    {
+      "index": 118,
+      "word": "run",
+      "start": 41.176,
+      "end": 41.405,
+      "punctuation": false
+    },
+    {
+      "index": 119,
+      "word": "that",
+      "start": 41.405,
+      "end": 41.577,
+      "punctuation": false
+    },
+    {
+      "index": 120,
+      "word": "reports",
+      "start": 41.577,
+      "end": 41.95,
+      "punctuation": false
+    },
+    {
+      "index": 121,
+      "word": "success",
+      "start": 41.95,
+      "end": 42.524,
+      "punctuation": false
+    },
+    {
+      "index": 122,
+      "word": "is",
+      "start": 42.524,
+      "end": 42.762,
+      "punctuation": false
+    },
+    {
+      "index": 123,
+      "word": "not",
+      "start": 42.762,
+      "end": 43.017,
+      "punctuation": false
+    },
+    {
+      "index": 124,
+      "word": "always",
+      "start": 43.017,
+      "end": 43.364,
+      "punctuation": false
+    },
+    {
+      "index": 125,
+      "word": "a",
+      "start": 43.364,
+      "end": 43.525,
+      "punctuation": false
+    },
+    {
+      "index": 126,
+      "word": "clean",
+      "start": 43.525,
+      "end": 43.789,
+      "punctuation": false
+    },
+    {
+      "index": 127,
+      "word": "run",
+      "start": 43.789,
+      "end": 44.114,
+      "punctuation": false
+    },
+    {
+      "index": 128,
+      "word": ".",
+      "start": 44.114,
+      "end": 44.24,
+      "punctuation": true
+    },
+    {
+      "index": 129,
+      "word": "Our",
+      "start": 44.94,
+      "end": 45.149,
+      "punctuation": false
+    },
+    {
+      "index": 130,
+      "word": "approach",
+      "start": 45.149,
+      "end": 45.586,
+      "punctuation": false
+    },
+    {
+      "index": 131,
+      "word": "pairs",
+      "start": 45.586,
+      "end": 45.945,
+      "punctuation": false
+    },
+    {
+      "index": 132,
+      "word": "GitHub",
+      "start": 45.945,
+      "end": 46.408,
+      "punctuation": false
+    },
+    {
+      "index": 133,
+      "word": "Copilot",
+      "start": 46.408,
+      "end": 47.027,
+      "punctuation": false
+    },
+    {
+      "index": 134,
+      "word": "agents",
+      "start": 47.027,
+      "end": 47.466,
+      "punctuation": false
+    },
+    {
+      "index": 135,
+      "word": "with",
+      "start": 47.466,
+      "end": 47.669,
+      "punctuation": false
+    },
+    {
+      "index": 136,
+      "word": "a",
+      "start": 47.669,
+      "end": 47.762,
+      "punctuation": false
+    },
+    {
+      "index": 137,
+      "word": "local",
+      "start": 47.762,
+      "end": 48.109,
+      "punctuation": false
+    },
+    {
+      "index": 138,
+      "word": "retrieval",
+      "start": 48.109,
+      "end": 48.62,
+      "punctuation": false
+    },
+    {
+      "index": 139,
+      "word": "augmented",
+      "start": 48.62,
+      "end": 49.184,
+      "punctuation": false
+    },
+    {
+      "index": 140,
+      "word": "generation",
+      "start": 49.184,
+      "end": 49.736,
+      "punctuation": false
+    },
+    {
+      "index": 141,
+      "word": "engine",
+      "start": 49.736,
+      "end": 50.191,
+      "punctuation": false
+    },
+    {
+      "index": 142,
+      "word": ".",
+      "start": 50.191,
+      "end": 50.634,
+      "punctuation": true
+    },
+    {
+      "index": 143,
+      "word": "It",
+      "start": 50.634,
+      "end": 50.959,
+      "punctuation": false
+    },
+    {
+      "index": 144,
+      "word": "indexes",
+      "start": 50.959,
+      "end": 51.492,
+      "punctuation": false
+    },
+    {
+      "index": 145,
+      "word": "eleven",
+      "start": 51.492,
+      "end": 51.927,
+      "punctuation": false
+    },
+    {
+      "index": 146,
+      "word": "repositories",
+      "start": 51.927,
+      "end": 52.697,
+      "punctuation": false
+    },
+    {
+      "index": 147,
+      "word": "of",
+      "start": 52.697,
+      "end": 52.955,
+      "punctuation": false
+    },
+    {
+      "index": 148,
+      "word": "Java",
+      "start": 52.955,
+      "end": 53.424,
+      "punctuation": false
+    },
+    {
+      "index": 149,
+      "word": ",",
+      "start": 53.424,
+      "end": 53.54,
+      "punctuation": true
+    },
+    {
+      "index": 150,
+      "word": "C",
+      "start": 53.54,
+      "end": 53.91,
+      "punctuation": false
+    },
+    {
+      "index": 151,
+      "word": "sharp",
+      "start": 53.91,
+      "end": 54.274,
+      "punctuation": false
+    },
+    {
+      "index": 152,
+      "word": ",",
+      "start": 54.274,
+      "end": 54.576,
+      "punctuation": true
+    },
+    {
+      "index": 153,
+      "word": "Sequel",
+      "start": 54.576,
+      "end": 55.086,
+      "punctuation": false
+    },
+    {
+      "index": 154,
+      "word": ",",
+      "start": 55.086,
+      "end": 55.147,
+      "punctuation": true
+    },
+    {
+      "index": 155,
+      "word": "and",
+      "start": 55.147,
+      "end": 55.415,
+      "punctuation": false
+    },
+    {
+      "index": 156,
+      "word": "configuration",
+      "start": 55.415,
+      "end": 56.106,
+      "punctuation": false
+    },
+    {
+      "index": 157,
+      "word": "files",
+      "start": 56.106,
+      "end": 56.567,
+      "punctuation": false
+    },
+    {
+      "index": 158,
+      "word": ".",
+      "start": 56.567,
+      "end": 57.223,
+      "punctuation": true
+    },
+    {
+      "index": 159,
+      "word": "It",
+      "start": 57.223,
+      "end": 57.465,
+      "punctuation": false
+    },
+    {
+      "index": 160,
+      "word": "combines",
+      "start": 57.465,
+      "end": 57.947,
+      "punctuation": false
+    },
+    {
+      "index": 161,
+      "word": "semantic",
+      "start": 57.947,
+      "end": 58.447,
+      "punctuation": false
+    },
+    {
+      "index": 162,
+      "word": "and",
+      "start": 58.447,
+      "end": 58.699,
+      "punctuation": false
+    },
+    {
+      "index": 163,
+      "word": "keyword",
+      "start": 58.699,
+      "end": 59.137,
+      "punctuation": false
+    },
+    {
+      "index": 164,
+      "word": "search",
+      "start": 59.137,
+      "end": 59.609,
+      "punctuation": false
+    },
+    {
+      "index": 165,
+      "word": ",",
+      "start": 59.609,
+      "end": 59.752,
+      "punctuation": true
+    },
+    {
+      "index": 166,
+      "word": "so",
+      "start": 59.752,
+      "end": 60.14,
+      "punctuation": false
+    },
+    {
+      "index": 167,
+      "word": "exact",
+      "start": 60.14,
+      "end": 60.555,
+      "punctuation": false
+    },
+    {
+      "index": 168,
+      "word": "table",
+      "start": 60.555,
+      "end": 60.901,
+      "punctuation": false
+    },
+    {
+      "index": 169,
+      "word": "and",
+      "start": 60.901,
+      "end": 61.107,
+      "punctuation": false
+    },
+    {
+      "index": 170,
+      "word": "column",
+      "start": 61.107,
+      "end": 61.487,
+      "punctuation": false
+    },
+    {
+      "index": 171,
+      "word": "names",
+      "start": 61.487,
+      "end": 61.773,
+      "punctuation": false
+    },
+    {
+      "index": 172,
+      "word": "are",
+      "start": 61.773,
+      "end": 62.02,
+      "punctuation": false
+    },
+    {
+      "index": 173,
+      "word": "never",
+      "start": 62.02,
+      "end": 62.328,
+      "punctuation": false
+    },
+    {
+      "index": 174,
+      "word": "missed",
+      "start": 62.328,
+      "end": 62.7,
+      "punctuation": false
+    },
+    {
+      "index": 175,
+      "word": ".",
+      "start": 62.7,
+      "end": 63.512,
+      "punctuation": true
+    },
+    {
+      "index": 176,
+      "word": "Specialized",
+      "start": 63.512,
+      "end": 64.127,
+      "punctuation": false
+    },
+    {
+      "index": 177,
+      "word": "agents",
+      "start": 64.127,
+      "end": 64.581,
+      "punctuation": false
+    },
+    {
+      "index": 178,
+      "word": "for",
+      "start": 64.581,
+      "end": 64.805,
+      "punctuation": false
+    },
+    {
+      "index": 179,
+      "word": "V",
+      "start": 64.805,
+      "end": 64.993,
+      "punctuation": false
+    },
+    {
+      "index": 180,
+      "word": "S",
+      "start": 64.993,
+      "end": 65.146,
+      "punctuation": false
+    },
+    {
+      "index": 181,
+      "word": "C",
+      "start": 65.146,
+      "end": 65.518,
+      "punctuation": false
+    },
+    {
+      "index": 182,
+      "word": ",",
+      "start": 65.518,
+      "end": 65.709,
+      "punctuation": true
+    },
+    {
+      "index": 183,
+      "word": "Prism",
+      "start": 65.709,
+      "end": 66.06,
+      "punctuation": false
+    },
+    {
+      "index": 184,
+      "word": ",",
+      "start": 66.06,
+      "end": 66.14,
+      "punctuation": true
+    },
+    {
+      "index": 185,
+      "word": "and",
+      "start": 66.14,
+      "end": 66.355,
+      "punctuation": false
+    },
+    {
+      "index": 186,
+      "word": "other",
+      "start": 66.355,
+      "end": 66.623,
+      "punctuation": false
+    },
+    {
+      "index": 187,
+      "word": "systems",
+      "start": 66.623,
+      "end": 67.308,
+      "punctuation": false
+    },
+    {
+      "index": 188,
+      "word": "follow",
+      "start": 67.308,
+      "end": 67.711,
+      "punctuation": false
+    },
+    {
+      "index": 189,
+      "word": "a",
+      "start": 67.711,
+      "end": 67.946,
+      "punctuation": false
+    },
+    {
+      "index": 190,
+      "word": "disciplined",
+      "start": 67.946,
+      "end": 68.466,
+      "punctuation": false
+    },
+    {
+      "index": 191,
+      "word": "playbook",
+      "start": 68.466,
+      "end": 68.94,
+      "punctuation": false
+    },
+    {
+      "index": 192,
+      "word": ".",
+      "start": 68.94,
+      "end": 69.676,
+      "punctuation": true
+    },
+    {
+      "index": 193,
+      "word": "Database",
+      "start": 69.676,
+      "end": 70.187,
+      "punctuation": false
+    },
+    {
+      "index": 194,
+      "word": "access",
+      "start": 70.187,
+      "end": 70.695,
+      "punctuation": false
+    },
+    {
+      "index": 195,
+      "word": "is",
+      "start": 70.695,
+      "end": 70.899,
+      "punctuation": false
+    },
+    {
+      "index": 196,
+      "word": "read",
+      "start": 70.899,
+      "end": 71.1,
+      "punctuation": false
+    },
+    {
+      "index": 197,
+      "word": "-",
+      "start": 71.1,
+      "end": 71.18,
+      "punctuation": true
+    },
+    {
+      "index": 198,
+      "word": "only",
+      "start": 71.18,
+      "end": 71.484,
+      "punctuation": false
+    },
+    {
+      "index": 199,
+      "word": ",",
+      "start": 71.484,
+      "end": 71.99,
+      "punctuation": true
+    },
+    {
+      "index": 200,
+      "word": "every",
+      "start": 71.99,
+      "end": 72.335,
+      "punctuation": false
+    },
+    {
+      "index": 201,
+      "word": "query",
+      "start": 72.335,
+      "end": 72.737,
+      "punctuation": false
+    },
+    {
+      "index": 202,
+      "word": "is",
+      "start": 72.737,
+      "end": 72.94,
+      "punctuation": false
+    },
+    {
+      "index": 203,
+      "word": "shown",
+      "start": 72.94,
+      "end": 73.191,
+      "punctuation": false
+    },
+    {
+      "index": 204,
+      "word": "on",
+      "start": 73.191,
+      "end": 73.401,
+      "punctuation": false
+    },
+    {
+      "index": 205,
+      "word": "screen",
+      "start": 73.401,
+      "end": 73.852,
+      "punctuation": false
+    },
+    {
+      "index": 206,
+      "word": ",",
+      "start": 73.852,
+      "end": 74.073,
+      "punctuation": true
+    },
+    {
+      "index": 207,
+      "word": "and",
+      "start": 74.073,
+      "end": 74.376,
+      "punctuation": false
+    },
+    {
+      "index": 208,
+      "word": "every",
+      "start": 74.376,
+      "end": 74.66,
+      "punctuation": false
+    },
+    {
+      "index": 209,
+      "word": "claim",
+      "start": 74.66,
+      "end": 74.99,
+      "punctuation": false
+    },
+    {
+      "index": 210,
+      "word": "is",
+      "start": 74.99,
+      "end": 75.148,
+      "punctuation": false
+    },
+    {
+      "index": 211,
+      "word": "marked",
+      "start": 75.148,
+      "end": 75.397,
+      "punctuation": false
+    },
+    {
+      "index": 212,
+      "word": "as",
+      "start": 75.397,
+      "end": 75.643,
+      "punctuation": false
+    },
+    {
+      "index": 213,
+      "word": "confirmed",
+      "start": 75.643,
+      "end": 76.246,
+      "punctuation": false
+    },
+    {
+      "index": 214,
+      "word": "or",
+      "start": 76.246,
+      "end": 76.633,
+      "punctuation": false
+    },
+    {
+      "index": 215,
+      "word": "inferred",
+      "start": 76.633,
+      "end": 77.131,
+      "punctuation": false
+    },
+    {
+      "index": 216,
+      "word": ".",
+      "start": 77.131,
+      "end": 77.912,
+      "punctuation": true
+    },
+    {
+      "index": 217,
+      "word": "Let's",
+      "start": 77.912,
+      "end": 78.228,
+      "punctuation": false
+    },
+    {
+      "index": 218,
+      "word": "see",
+      "start": 78.228,
+      "end": 78.38,
+      "punctuation": false
+    },
+    {
+      "index": 219,
+      "word": "it",
+      "start": 78.38,
+      "end": 78.471,
+      "punctuation": false
+    },
+    {
+      "index": 220,
+      "word": "in",
+      "start": 78.471,
+      "end": 78.604,
+      "punctuation": false
+    },
+    {
+      "index": 221,
+      "word": "action",
+      "start": 78.604,
+      "end": 78.969,
+      "punctuation": false
+    },
+    {
+      "index": 222,
+      "word": ".",
+      "start": 78.969,
+      "end": 79.644,
+      "punctuation": true
+    },
+    {
+      "index": 223,
+      "word": "A",
+      "start": 79.644,
+      "end": 79.864,
+      "punctuation": false
+    },
+    {
+      "index": 224,
+      "word": "business",
+      "start": 79.864,
+      "end": 80.235,
+      "punctuation": false
+    },
+    {
+      "index": 225,
+      "word": "analyst",
+      "start": 80.235,
+      "end": 80.698,
+      "punctuation": false
+    },
+    {
+      "index": 226,
+      "word": "asks",
+      "start": 80.698,
+      "end": 81.171,
+      "punctuation": false
+    },
+    {
+      "index": 227,
+      "word": ":",
+      "start": 81.171,
+      "end": 81.597,
+      "punctuation": true
+    },
+    {
+      "index": 228,
+      "word": "show",
+      "start": 81.597,
+      "end": 81.799,
+      "punctuation": false
+    },
+    {
+      "index": 229,
+      "word": "me",
+      "start": 81.799,
+      "end": 81.979,
+      "punctuation": false
+    },
+    {
+      "index": 230,
+      "word": "the",
+      "start": 81.979,
+      "end": 82.109,
+      "punctuation": false
+    },
+    {
+      "index": 231,
+      "word": "latest",
+      "start": 82.109,
+      "end": 82.448,
+      "punctuation": false
+    },
+    {
+      "index": 232,
+      "word": "two",
+      "start": 82.448,
+      "end": 82.743,
+      "punctuation": false
+    },
+    {
+      "index": 233,
+      "word": "run",
+      "start": 82.743,
+      "end": 82.977,
+      "punctuation": false
+    },
+    {
+      "index": 234,
+      "word": "I",
+      "start": 82.977,
+      "end": 83.258,
+      "punctuation": false
+    },
+    {
+      "index": 235,
+      "word": "Ds",
+      "start": 83.258,
+      "end": 83.566,
+      "punctuation": false
+    },
+    {
+      "index": 236,
+      "word": "for",
+      "start": 83.566,
+      "end": 83.77,
+      "punctuation": false
+    },
+    {
+      "index": 237,
+      "word": "the",
+      "start": 83.77,
+      "end": 83.858,
+      "punctuation": false
+    },
+    {
+      "index": 238,
+      "word": "V",
+      "start": 83.858,
+      "end": 84.062,
+      "punctuation": false
+    },
+    {
+      "index": 239,
+      "word": "S",
+      "start": 84.062,
+      "end": 84.225,
+      "punctuation": false
+    },
+    {
+      "index": 240,
+      "word": "C",
+      "start": 84.225,
+      "end": 84.473,
+      "punctuation": false
+    },
+    {
+      "index": 241,
+      "word": "Bond",
+      "start": 84.473,
+      "end": 84.875,
+      "punctuation": false
+    },
+    {
+      "index": 242,
+      "word": "floating",
+      "start": 84.875,
+      "end": 85.227,
+      "punctuation": false
+    },
+    {
+      "index": 243,
+      "word": "rate",
+      "start": 85.227,
+      "end": 85.511,
+      "punctuation": false
+    },
+    {
+      "index": 244,
+      "word": "note",
+      "start": 85.511,
+      "end": 85.74,
+      "punctuation": false
+    },
+    {
+      "index": 245,
+      "word": "engine",
+      "start": 85.74,
+      "end": 86.109,
+      "punctuation": false
+    },
+    {
+      "index": 246,
+      "word": ",",
+      "start": 86.109,
+      "end": 86.446,
+      "punctuation": true
+    },
+    {
+      "index": 247,
+      "word": "with",
+      "start": 86.446,
+      "end": 86.618,
+      "punctuation": false
+    },
+    {
+      "index": 248,
+      "word": "an",
+      "start": 86.618,
+      "end": 86.76,
+      "punctuation": false
+    },
+    {
+      "index": 249,
+      "word": "effective",
+      "start": 86.76,
+      "end": 87.183,
+      "punctuation": false
+    },
+    {
+      "index": 250,
+      "word": "date",
+      "start": 87.183,
+      "end": 87.459,
+      "punctuation": false
+    },
+    {
+      "index": 251,
+      "word": "of",
+      "start": 87.459,
+      "end": 87.662,
+      "punctuation": false
+    },
+    {
+      "index": 252,
+      "word": "December",
+      "start": 87.662,
+      "end": 88.064,
+      "punctuation": false
+    },
+    {
+      "index": 253,
+      "word": "fourth",
+      "start": 88.064,
+      "end": 88.471,
+      "punctuation": false
+    },
+    {
+      "index": 254,
+      "word": ",",
+      "start": 88.471,
+      "end": 88.621,
+      "punctuation": true
+    },
+    {
+      "index": 255,
+      "word": "twenty",
+      "start": 88.621,
+      "end": 88.917,
+      "punctuation": false
+    },
+    {
+      "index": 256,
+      "word": "twenty",
+      "start": 88.917,
+      "end": 89.188,
+      "punctuation": false
+    },
+    {
+      "index": 257,
+      "word": "-",
+      "start": 89.188,
+      "end": 89.203,
+      "punctuation": true
+    },
+    {
+      "index": 258,
+      "word": "six",
+      "start": 89.203,
+      "end": 89.671,
+      "punctuation": false
+    },
+    {
+      "index": 259,
+      "word": ",",
+      "start": 89.671,
+      "end": 89.965,
+      "punctuation": true
+    },
+    {
+      "index": 260,
+      "word": "and",
+      "start": 89.965,
+      "end": 90.233,
+      "punctuation": false
+    },
+    {
+      "index": 261,
+      "word": "check",
+      "start": 90.233,
+      "end": 90.512,
+      "punctuation": false
+    },
+    {
+      "index": 262,
+      "word": "both",
+      "start": 90.512,
+      "end": 90.753,
+      "punctuation": false
+    },
+    {
+      "index": 263,
+      "word": "runs",
+      "start": 90.753,
+      "end": 91.102,
+      "punctuation": false
+    },
+    {
+      "index": 264,
+      "word": "for",
+      "start": 91.102,
+      "end": 91.303,
+      "punctuation": false
+    },
+    {
+      "index": 265,
+      "word": "any",
+      "start": 91.303,
+      "end": 91.56,
+      "punctuation": false
+    },
+    {
+      "index": 266,
+      "word": "potential",
+      "start": 91.56,
+      "end": 91.992,
+      "punctuation": false
+    },
+    {
+      "index": 267,
+      "word": "discrepancies",
+      "start": 91.992,
+      "end": 92.586,
+      "punctuation": false
+    },
+    {
+      "index": 268,
+      "word": ".",
+      "start": 92.586,
+      "end": 93.02,
+      "punctuation": true
+    },
+    {
+      "index": 269,
+      "word": "The",
+      "start": 93.72,
+      "end": 93.932,
+      "punctuation": false
+    },
+    {
+      "index": 270,
+      "word": "agent",
+      "start": 93.932,
+      "end": 94.295,
+      "punctuation": false
+    },
+    {
+      "index": 271,
+      "word": "confirms",
+      "start": 94.295,
+      "end": 94.84,
+      "punctuation": false
+    },
+    {
+      "index": 272,
+      "word": "the",
+      "start": 94.84,
+      "end": 95.056,
+      "punctuation": false
+    },
+    {
+      "index": 273,
+      "word": "engine's",
+      "start": 95.056,
+      "end": 95.508,
+      "punctuation": false
+    },
+    {
+      "index": 274,
+      "word": "configuration",
+      "start": 95.508,
+      "end": 96.282,
+      "punctuation": false
+    },
+    {
+      "index": 275,
+      "word": "and",
+      "start": 96.282,
+      "end": 96.652,
+      "punctuation": false
+    },
+    {
+      "index": 276,
+      "word": "result",
+      "start": 96.652,
+      "end": 97.028,
+      "punctuation": false
+    },
+    {
+      "index": 277,
+      "word": "table",
+      "start": 97.028,
+      "end": 97.4,
+      "punctuation": false
+    },
+    {
+      "index": 278,
+      "word": "from",
+      "start": 97.4,
+      "end": 97.603,
+      "punctuation": false
+    },
+    {
+      "index": 279,
+      "word": "the",
+      "start": 97.603,
+      "end": 97.708,
+      "punctuation": false
+    },
+    {
+      "index": 280,
+      "word": "codebase",
+      "start": 97.708,
+      "end": 98.285,
+      "punctuation": false
+    },
+    {
+      "index": 281,
+      "word": ",",
+      "start": 98.285,
+      "end": 98.731,
+      "punctuation": true
+    },
+    {
+      "index": 282,
+      "word": "then",
+      "start": 98.731,
+      "end": 99.073,
+      "punctuation": false
+    },
+    {
+      "index": 283,
+      "word": "finds",
+      "start": 99.073,
+      "end": 99.385,
+      "punctuation": false
+    },
+    {
+      "index": 284,
+      "word": "the",
+      "start": 99.385,
+      "end": 99.548,
+      "punctuation": false
+    },
+    {
+      "index": 285,
+      "word": "two",
+      "start": 99.548,
+      "end": 99.814,
+      "punctuation": false
+    },
+    {
+      "index": 286,
+      "word": "latest",
+      "start": 99.814,
+      "end": 100.135,
+      "punctuation": false
+    },
+    {
+      "index": 287,
+      "word": "runs",
+      "start": 100.135,
+      "end": 100.545,
+      "punctuation": false
+    },
+    {
+      "index": 288,
+      "word": "in",
+      "start": 100.545,
+      "end": 100.694,
+      "punctuation": false
+    },
+    {
+      "index": 289,
+      "word": "the",
+      "start": 100.694,
+      "end": 100.794,
+      "punctuation": false
+    },
+    {
+      "index": 290,
+      "word": "application",
+      "start": 100.794,
+      "end": 101.41,
+      "punctuation": false
+    },
+    {
+      "index": 291,
+      "word": "log",
+      "start": 101.41,
+      "end": 101.832,
+      "punctuation": false
+    },
+    {
+      "index": 292,
+      "word": ".",
+      "start": 101.832,
+      "end": 102.542,
+      "punctuation": true
+    },
+    {
+      "index": 293,
+      "word": "Both",
+      "start": 102.542,
+      "end": 102.905,
+      "punctuation": false
+    },
+    {
+      "index": 294,
+      "word": "report",
+      "start": 102.905,
+      "end": 103.363,
+      "punctuation": false
+    },
+    {
+      "index": 295,
+      "word": "success",
+      "start": 103.363,
+      "end": 104.017,
+      "punctuation": false
+    },
+    {
+      "index": 296,
+      "word": ",",
+      "start": 104.017,
+      "end": 104.039,
+      "punctuation": true
+    },
+    {
+      "index": 297,
+      "word": "with",
+      "start": 104.039,
+      "end": 104.288,
+      "punctuation": false
+    },
+    {
+      "index": 298,
+      "word": "no",
+      "start": 104.288,
+      "end": 104.531,
+      "punctuation": false
+    },
+    {
+      "index": 299,
+      "word": "errors",
+      "start": 104.531,
+      "end": 104.914,
+      "punctuation": false
+    },
+    {
+      "index": 300,
+      "word": ".",
+      "start": 104.914,
+      "end": 105.729,
+      "punctuation": true
+    },
+    {
+      "index": 301,
+      "word": "A",
+      "start": 105.729,
+      "end": 105.942,
+      "punctuation": false
+    },
+    {
+      "index": 302,
+      "word": "quick",
+      "start": 105.942,
+      "end": 106.193,
+      "punctuation": false
+    },
+    {
+      "index": 303,
+      "word": "check",
+      "start": 106.193,
+      "end": 106.459,
+      "punctuation": false
+    },
+    {
+      "index": 304,
+      "word": "would",
+      "start": 106.459,
+      "end": 106.68,
+      "punctuation": false
+    },
+    {
+      "index": 305,
+      "word": "stop",
+      "start": 106.68,
+      "end": 106.977,
+      "punctuation": false
+    },
+    {
+      "index": 306,
+      "word": "here",
+      "start": 106.977,
+      "end": 107.357,
+      "punctuation": false
+    },
+    {
+      "index": 307,
+      "word": ",",
+      "start": 107.357,
+      "end": 107.489,
+      "punctuation": true
+    },
+    {
+      "index": 308,
+      "word": "but",
+      "start": 107.489,
+      "end": 107.816,
+      "punctuation": false
+    },
+    {
+      "index": 309,
+      "word": "the",
+      "start": 107.816,
+      "end": 107.955,
+      "punctuation": false
+    },
+    {
+      "index": 310,
+      "word": "agent",
+      "start": 107.955,
+      "end": 108.306,
+      "punctuation": false
+    },
+    {
+      "index": 311,
+      "word": "keeps",
+      "start": 108.306,
+      "end": 108.623,
+      "punctuation": false
+    },
+    {
+      "index": 312,
+      "word": "going",
+      "start": 108.623,
+      "end": 109.023,
+      "punctuation": false
+    },
+    {
+      "index": 313,
+      "word": ".",
+      "start": 109.023,
+      "end": 109.885,
+      "punctuation": true
+    },
+    {
+      "index": 314,
+      "word": "The",
+      "start": 109.885,
+      "end": 110.06,
+      "punctuation": false
+    },
+    {
+      "index": 315,
+      "word": "position",
+      "start": 110.06,
+      "end": 110.494,
+      "punctuation": false
+    },
+    {
+      "index": 316,
+      "word": "log",
+      "start": 110.494,
+      "end": 110.845,
+      "punctuation": false
+    },
+    {
+      "index": 317,
+      "word": "shows",
+      "start": 110.845,
+      "end": 111.195,
+      "punctuation": false
+    },
+    {
+      "index": 318,
+      "word": "three",
+      "start": 111.195,
+      "end": 111.508,
+      "punctuation": false
+    },
+    {
+      "index": 319,
+      "word": "holdings",
+      "start": 111.508,
+      "end": 111.888,
+      "punctuation": false
+    },
+    {
+      "index": 320,
+      "word": "were",
+      "start": 111.888,
+      "end": 112.123,
+      "punctuation": false
+    },
+    {
+      "index": 321,
+      "word": "never",
+      "start": 112.123,
+      "end": 112.382,
+      "punctuation": false
+    },
+    {
+      "index": 322,
+      "word": "priced",
+      "start": 112.382,
+      "end": 112.846,
+      "punctuation": false
+    },
+    {
+      "index": 323,
+      "word": ",",
+      "start": 112.846,
+      "end": 113.219,
+      "punctuation": true
+    },
+    {
+      "index": 324,
+      "word": "because",
+      "start": 113.219,
+      "end": 113.514,
+      "punctuation": false
+    },
+    {
+      "index": 325,
+      "word": "their",
+      "start": 113.514,
+      "end": 113.723,
+      "punctuation": false
+    },
+    {
+      "index": 326,
+      "word": "calendars",
+      "start": 113.723,
+      "end": 114.173,
+      "punctuation": false
+    },
+    {
+      "index": 327,
+      "word": "are",
+      "start": 114.173,
+      "end": 114.391,
+      "punctuation": false
+    },
+    {
+      "index": 328,
+      "word": "blank",
+      "start": 114.391,
+      "end": 114.695,
+      "punctuation": false
+    },
+    {
+      "index": 329,
+      "word": "in",
+      "start": 114.695,
+      "end": 114.897,
+      "punctuation": false
+    },
+    {
+      "index": 330,
+      "word": "staging",
+      "start": 114.897,
+      "end": 115.32,
+      "punctuation": false
+    },
+    {
+      "index": 331,
+      "word": ",",
+      "start": 115.32,
+      "end": 115.697,
+      "punctuation": true
+    },
+    {
+      "index": 332,
+      "word": "even",
+      "start": 115.697,
+      "end": 116.027,
+      "punctuation": false
+    },
+    {
+      "index": 333,
+      "word": "though",
+      "start": 116.027,
+      "end": 116.215,
+      "punctuation": false
+    },
+    {
+      "index": 334,
+      "word": "the",
+      "start": 116.215,
+      "end": 116.314,
+      "punctuation": false
+    },
+    {
+      "index": 335,
+      "word": "run",
+      "start": 116.314,
+      "end": 116.6,
+      "punctuation": false
+    },
+    {
+      "index": 336,
+      "word": "log",
+      "start": 116.6,
+      "end": 116.885,
+      "punctuation": false
+    },
+    {
+      "index": 337,
+      "word": "reports",
+      "start": 116.885,
+      "end": 117.348,
+      "punctuation": false
+    },
+    {
+      "index": 338,
+      "word": "zero",
+      "start": 117.348,
+      "end": 117.755,
+      "punctuation": false
+    },
+    {
+      "index": 339,
+      "word": "failed",
+      "start": 117.755,
+      "end": 118.206,
+      "punctuation": false
+    },
+    {
+      "index": 340,
+      "word": "positions",
+      "start": 118.206,
+      "end": 118.743,
+      "punctuation": false
+    },
+    {
+      "index": 341,
+      "word": ".",
+      "start": 118.743,
+      "end": 119.798,
+      "punctuation": true
+    },
+    {
+      "index": 342,
+      "word": "Next",
+      "start": 119.798,
+      "end": 120.193,
+      "punctuation": false
+    },
+    {
+      "index": 343,
+      "word": ",",
+      "start": 120.193,
+      "end": 120.253,
+      "punctuation": true
+    },
+    {
+      "index": 344,
+      "word": "it",
+      "start": 120.253,
+      "end": 120.563,
+      "punctuation": false
+    },
+    {
+      "index": 345,
+      "word": "compares",
+      "start": 120.563,
+      "end": 120.968,
+      "punctuation": false
+    },
+    {
+      "index": 346,
+      "word": "the",
+      "start": 120.968,
+      "end": 121.144,
+      "punctuation": false
+    },
+    {
+      "index": 347,
+      "word": "two",
+      "start": 121.144,
+      "end": 121.384,
+      "punctuation": false
+    },
+    {
+      "index": 348,
+      "word": "result",
+      "start": 121.384,
+      "end": 121.737,
+      "punctuation": false
+    },
+    {
+      "index": 349,
+      "word": "sets",
+      "start": 121.737,
+      "end": 122.179,
+      "punctuation": false
+    },
+    {
+      "index": 350,
+      "word": ".",
+      "start": 122.179,
+      "end": 122.897,
+      "punctuation": true
+    },
+    {
+      "index": 351,
+      "word": "All",
+      "start": 122.897,
+      "end": 123.352,
+      "punctuation": false
+    },
+    {
+      "index": 352,
+      "word": "one",
+      "start": 123.352,
+      "end": 123.588,
+      "punctuation": false
+    },
+    {
+      "index": 353,
+      "word": "hundred",
+      "start": 123.588,
+      "end": 123.786,
+      "punctuation": false
+    },
+    {
+      "index": 354,
+      "word": "and",
+      "start": 123.786,
+      "end": 123.946,
+      "punctuation": false
+    },
+    {
+      "index": 355,
+      "word": "sixty",
+      "start": 123.946,
+      "end": 124.28,
+      "punctuation": false
+    },
+    {
+      "index": 356,
+      "word": "-",
+      "start": 124.28,
+      "end": 124.36,
+      "punctuation": true
+    },
+    {
+      "index": 357,
+      "word": "three",
+      "start": 124.36,
+      "end": 124.564,
+      "punctuation": false
+    },
+    {
+      "index": 358,
+      "word": "holdings",
+      "start": 124.564,
+      "end": 124.965,
+      "punctuation": false
+    },
+    {
+      "index": 359,
+      "word": "appear",
+      "start": 124.965,
+      "end": 125.338,
+      "punctuation": false
+    },
+    {
+      "index": 360,
+      "word": "in",
+      "start": 125.338,
+      "end": 125.461,
+      "punctuation": false
+    },
+    {
+      "index": 361,
+      "word": "both",
+      "start": 125.461,
+      "end": 125.756,
+      "punctuation": false
+    },
+    {
+      "index": 362,
+      "word": "runs",
+      "start": 125.756,
+      "end": 126.188,
+      "punctuation": false
+    },
+    {
+      "index": 363,
+      "word": ",",
+      "start": 126.188,
+      "end": 126.686,
+      "punctuation": true
+    },
+    {
+      "index": 364,
+      "word": "yet",
+      "start": 126.686,
+      "end": 126.989,
+      "punctuation": false
+    },
+    {
+      "index": 365,
+      "word": "one",
+      "start": 126.989,
+      "end": 127.216,
+      "punctuation": false
+    },
+    {
+      "index": 366,
+      "word": "hundred",
+      "start": 127.216,
+      "end": 127.417,
+      "punctuation": false
+    },
+    {
+      "index": 367,
+      "word": "and",
+      "start": 127.417,
+      "end": 127.575,
+      "punctuation": false
+    },
+    {
+      "index": 368,
+      "word": "fifty",
+      "start": 127.575,
+      "end": 127.927,
+      "punctuation": false
+    },
+    {
+      "index": 369,
+      "word": "of",
+      "start": 127.927,
+      "end": 128.038,
+      "punctuation": false
+    },
+    {
+      "index": 370,
+      "word": "them",
+      "start": 128.038,
+      "end": 128.258,
+      "punctuation": false
+    },
+    {
+      "index": 371,
+      "word": "have",
+      "start": 128.258,
+      "end": 128.493,
+      "punctuation": false
+    },
+    {
+      "index": 372,
+      "word": "different",
+      "start": 128.493,
+      "end": 128.833,
+      "punctuation": false
+    },
+    {
+      "index": 373,
+      "word": "values",
+      "start": 128.833,
+      "end": 129.269,
+      "punctuation": false
+    },
+    {
+      "index": 374,
+      "word": ".",
+      "start": 129.269,
+      "end": 130.263,
+      "punctuation": true
+    },
+    {
+      "index": 375,
+      "word": "Prices",
+      "start": 130.263,
+      "end": 130.707,
+      "punctuation": false
+    },
+    {
+      "index": 376,
+      "word": "barely",
+      "start": 130.707,
+      "end": 131.126,
+      "punctuation": false
+    },
+    {
+      "index": 377,
+      "word": "move",
+      "start": 131.126,
+      "end": 131.59,
+      "punctuation": false
+    },
+    {
+      "index": 378,
+      "word": ",",
+      "start": 131.59,
+      "end": 131.784,
+      "punctuation": true
+    },
+    {
+      "index": 379,
+      "word": "while",
+      "start": 131.784,
+      "end": 132.086,
+      "punctuation": false
+    },
+    {
+      "index": 380,
+      "word": "interest",
+      "start": 132.086,
+      "end": 132.478,
+      "punctuation": false
+    },
+    {
+      "index": 381,
+      "word": "rate",
+      "start": 132.478,
+      "end": 132.744,
+      "punctuation": false
+    },
+    {
+      "index": 382,
+      "word": "and",
+      "start": 132.744,
+      "end": 132.937,
+      "punctuation": false
+    },
+    {
+      "index": 383,
+      "word": "credit",
+      "start": 132.937,
+      "end": 133.266,
+      "punctuation": false
+    },
+    {
+      "index": 384,
+      "word": "spread",
+      "start": 133.266,
+      "end": 133.579,
+      "punctuation": false
+    },
+    {
+      "index": 385,
+      "word": "sensitivities",
+      "start": 133.579,
+      "end": 134.281,
+      "punctuation": false
+    },
+    {
+      "index": 386,
+      "word": "shift",
+      "start": 134.281,
+      "end": 134.656,
+      "punctuation": false
+    },
+    {
+      "index": 387,
+      "word": "more",
+      "start": 134.656,
+      "end": 135.066,
+      "punctuation": false
+    },
+    {
+      "index": 388,
+      "word": ".",
+      "start": 135.066,
+      "end": 136.227,
+      "punctuation": true
+    },
+    {
+      "index": 389,
+      "word": "To",
+      "start": 136.227,
+      "end": 136.435,
+      "punctuation": false
+    },
+    {
+      "index": 390,
+      "word": "find",
+      "start": 136.435,
+      "end": 136.665,
+      "punctuation": false
+    },
+    {
+      "index": 391,
+      "word": "out",
+      "start": 136.665,
+      "end": 136.869,
+      "punctuation": false
+    },
+    {
+      "index": 392,
+      "word": "why",
+      "start": 136.869,
+      "end": 137.32,
+      "punctuation": false
+    },
+    {
+      "index": 393,
+      "word": ",",
+      "start": 137.32,
+      "end": 137.418,
+      "punctuation": true
+    },
+    {
+      "index": 394,
+      "word": "it",
+      "start": 137.418,
+      "end": 137.751,
+      "punctuation": false
+    },
+    {
+      "index": 395,
+      "word": "compares",
+      "start": 137.751,
+      "end": 138.17,
+      "punctuation": false
+    },
+    {
+      "index": 396,
+      "word": "every",
+      "start": 138.17,
+      "end": 138.639,
+      "punctuation": false
+    },
+    {
+      "index": 397,
+      "word": "input",
+      "start": 138.639,
+      "end": 139.063,
+      "punctuation": false
+    },
+    {
+      "index": 398,
+      "word": "snapshot",
+      "start": 139.063,
+      "end": 139.732,
+      "punctuation": false
+    },
+    {
+      "index": 399,
+      "word": ".",
+      "start": 139.732,
+      "end": 140.676,
+      "punctuation": true
+    },
+    {
+      "index": 400,
+      "word": "Positions",
+      "start": 140.676,
+      "end": 141.203,
+      "punctuation": false
+    },
+    {
+      "index": 401,
+      "word": ",",
+      "start": 141.203,
+      "end": 141.499,
+      "punctuation": true
+    },
+    {
+      "index": 402,
+      "word": "bond",
+      "start": 141.499,
+      "end": 141.881,
+      "punctuation": false
+    },
+    {
+      "index": 403,
+      "word": "quotes",
+      "start": 141.881,
+      "end": 142.238,
+      "punctuation": false
+    },
+    {
+      "index": 404,
+      "word": ",",
+      "start": 142.238,
+      "end": 142.503,
+      "punctuation": true
+    },
+    {
+      "index": 405,
+      "word": "cash",
+      "start": 142.503,
+      "end": 142.866,
+      "punctuation": false
+    },
+    {
+      "index": 406,
+      "word": "flows",
+      "start": 142.866,
+      "end": 143.24,
+      "punctuation": false
+    },
+    {
+      "index": 407,
+      "word": ",",
+      "start": 143.24,
+      "end": 143.32,
+      "punctuation": true
+    },
+    {
+      "index": 408,
+      "word": "and",
+      "start": 143.32,
+      "end": 143.496,
+      "punctuation": false
+    },
+    {
+      "index": 409,
+      "word": "curves",
+      "start": 143.496,
+      "end": 143.971,
+      "punctuation": false
+    },
+    {
+      "index": 410,
+      "word": "are",
+      "start": 143.971,
+      "end": 144.275,
+      "punctuation": false
+    },
+    {
+      "index": 411,
+      "word": "identical",
+      "start": 144.275,
+      "end": 144.814,
+      "punctuation": false
+    },
+    {
+      "index": 412,
+      "word": ".",
+      "start": 144.814,
+      "end": 145.875,
+      "punctuation": true
+    },
+    {
+      "index": 413,
+      "word": "When",
+      "start": 145.875,
+      "end": 146.124,
+      "punctuation": false
+    },
+    {
+      "index": 414,
+      "word": "one",
+      "start": 146.124,
+      "end": 146.4,
+      "punctuation": false
+    },
+    {
+      "index": 415,
+      "word": "difference",
+      "start": 146.4,
+      "end": 146.734,
+      "punctuation": false
+    },
+    {
+      "index": 416,
+      "word": "turns",
+      "start": 146.734,
+      "end": 147.076,
+      "punctuation": false
+    },
+    {
+      "index": 417,
+      "word": "out",
+      "start": 147.076,
+      "end": 147.225,
+      "punctuation": false
+    },
+    {
+      "index": 418,
+      "word": "to",
+      "start": 147.225,
+      "end": 147.406,
+      "punctuation": false
+    },
+    {
+      "index": 419,
+      "word": "be",
+      "start": 147.406,
+      "end": 147.559,
+      "punctuation": false
+    },
+    {
+      "index": 420,
+      "word": "only",
+      "start": 147.559,
+      "end": 147.873,
+      "punctuation": false
+    },
+    {
+      "index": 421,
+      "word": "row",
+      "start": 147.873,
+      "end": 148.201,
+      "punctuation": false
+    },
+    {
+      "index": 422,
+      "word": "ordering",
+      "start": 148.201,
+      "end": 148.622,
+      "punctuation": false
+    },
+    {
+      "index": 423,
+      "word": ",",
+      "start": 148.622,
+      "end": 149.003,
+      "punctuation": true
+    },
+    {
+      "index": 424,
+      "word": "the",
+      "start": 149.003,
+      "end": 149.213,
+      "punctuation": false
+    },
+    {
+      "index": 425,
+      "word": "agent",
+      "start": 149.213,
+      "end": 149.562,
+      "punctuation": false
+    },
+    {
+      "index": 426,
+      "word": "excludes",
+      "start": 149.562,
+      "end": 150.044,
+      "punctuation": false
+    },
+    {
+      "index": 427,
+      "word": "it",
+      "start": 150.044,
+      "end": 150.282,
+      "punctuation": false
+    },
+    {
+      "index": 428,
+      "word": "and",
+      "start": 150.282,
+      "end": 150.468,
+      "punctuation": false
+    },
+    {
+      "index": 429,
+      "word": "tests",
+      "start": 150.468,
+      "end": 150.823,
+      "punctuation": false
+    },
+    {
+      "index": 430,
+      "word": "again",
+      "start": 150.823,
+      "end": 151.238,
+      "punctuation": false
+    },
+    {
+      "index": 431,
+      "word": ".",
+      "start": 151.238,
+      "end": 152.683,
+      "punctuation": true
+    },
+    {
+      "index": 432,
+      "word": "What",
+      "start": 152.683,
+      "end": 152.883,
+      "punctuation": false
+    },
+    {
+      "index": 433,
+      "word": "remains",
+      "start": 152.883,
+      "end": 153.33,
+      "punctuation": false
+    },
+    {
+      "index": 434,
+      "word": "are",
+      "start": 153.33,
+      "end": 153.59,
+      "punctuation": false
+    },
+    {
+      "index": 435,
+      "word": "six",
+      "start": 153.59,
+      "end": 153.985,
+      "punctuation": false
+    },
+    {
+      "index": 436,
+      "word": "refreshed",
+      "start": 153.985,
+      "end": 154.501,
+      "punctuation": false
+    },
+    {
+      "index": 437,
+      "word": "interest",
+      "start": 154.501,
+      "end": 154.863,
+      "punctuation": false
+    },
+    {
+      "index": 438,
+      "word": "rate",
+      "start": 154.863,
+      "end": 155.175,
+      "punctuation": false
+    },
+    {
+      "index": 439,
+      "word": "fixings",
+      "start": 155.175,
+      "end": 155.607,
+      "punctuation": false
+    },
+    {
+      "index": 440,
+      "word": "for",
+      "start": 155.607,
+      "end": 155.837,
+      "punctuation": false
+    },
+    {
+      "index": 441,
+      "word": "December",
+      "start": 155.837,
+      "end": 156.178,
+      "punctuation": false
+    },
+    {
+      "index": 442,
+      "word": "fourth",
+      "start": 156.178,
+      "end": 156.76,
+      "punctuation": false
+    },
+    {
+      "index": 443,
+      "word": "The",
+      "start": 157.46,
+      "end": 157.646,
+      "punctuation": false
+    },
+    {
+      "index": 444,
+      "word": "verdict",
+      "start": 157.646,
+      "end": 158.025,
+      "punctuation": false
+    },
+    {
+      "index": 445,
+      "word": ":",
+      "start": 158.025,
+      "end": 158.373,
+      "punctuation": true
+    },
+    {
+      "index": 446,
+      "word": "the",
+      "start": 158.373,
+      "end": 158.632,
+      "punctuation": false
+    },
+    {
+      "index": 447,
+      "word": "blank",
+      "start": 158.632,
+      "end": 158.989,
+      "punctuation": false
+    },
+    {
+      "index": 448,
+      "word": "calendars",
+      "start": 158.989,
+      "end": 159.436,
+      "punctuation": false
+    },
+    {
+      "index": 449,
+      "word": "are",
+      "start": 159.436,
+      "end": 159.698,
+      "punctuation": false
+    },
+    {
+      "index": 450,
+      "word": "a",
+      "start": 159.698,
+      "end": 159.86,
+      "punctuation": false
+    },
+    {
+      "index": 451,
+      "word": "confirmed",
+      "start": 159.86,
+      "end": 160.39,
+      "punctuation": false
+    },
+    {
+      "index": 452,
+      "word": "cause",
+      "start": 160.39,
+      "end": 160.797,
+      "punctuation": false
+    },
+    {
+      "index": 453,
+      "word": "of",
+      "start": 160.797,
+      "end": 160.959,
+      "punctuation": false
+    },
+    {
+      "index": 454,
+      "word": "the",
+      "start": 160.959,
+      "end": 161.04,
+      "punctuation": false
+    },
+    {
+      "index": 455,
+      "word": "unpriced",
+      "start": 161.04,
+      "end": 161.684,
+      "punctuation": false
+    },
+    {
+      "index": 456,
+      "word": "holdings",
+      "start": 161.684,
+      "end": 162.084,
+      "punctuation": false
+    },
+    {
+      "index": 457,
+      "word": ",",
+      "start": 162.084,
+      "end": 162.256,
+      "punctuation": true
+    },
+    {
+      "index": 458,
+      "word": "and",
+      "start": 162.256,
+      "end": 162.758,
+      "punctuation": false
+    },
+    {
+      "index": 459,
+      "word": "the",
+      "start": 162.758,
+      "end": 162.87,
+      "punctuation": false
+    },
+    {
+      "index": 460,
+      "word": "refreshed",
+      "start": 162.87,
+      "end": 163.371,
+      "punctuation": false
+    },
+    {
+      "index": 461,
+      "word": "fixings",
+      "start": 163.371,
+      "end": 163.907,
+      "punctuation": false
+    },
+    {
+      "index": 462,
+      "word": "are",
+      "start": 163.907,
+      "end": 164.149,
+      "punctuation": false
+    },
+    {
+      "index": 463,
+      "word": "the",
+      "start": 164.149,
+      "end": 164.245,
+      "punctuation": false
+    },
+    {
+      "index": 464,
+      "word": "likely",
+      "start": 164.245,
+      "end": 164.66,
+      "punctuation": false
+    },
+    {
+      "index": 465,
+      "word": "driver",
+      "start": 164.66,
+      "end": 165.105,
+      "punctuation": false
+    },
+    {
+      "index": 466,
+      "word": "of",
+      "start": 165.105,
+      "end": 165.277,
+      "punctuation": false
+    },
+    {
+      "index": 467,
+      "word": "the",
+      "start": 165.277,
+      "end": 165.384,
+      "punctuation": false
+    },
+    {
+      "index": 468,
+      "word": "differences",
+      "start": 165.384,
+      "end": 165.87,
+      "punctuation": false
+    },
+    {
+      "index": 469,
+      "word": ",",
+      "start": 165.87,
+      "end": 166.341,
+      "punctuation": true
+    },
+    {
+      "index": 470,
+      "word": "clearly",
+      "start": 166.341,
+      "end": 166.74,
+      "punctuation": false
+    },
+    {
+      "index": 471,
+      "word": "labeled",
+      "start": 166.74,
+      "end": 167.134,
+      "punctuation": false
+    },
+    {
+      "index": 472,
+      "word": "as",
+      "start": 167.134,
+      "end": 167.347,
+      "punctuation": false
+    },
+    {
+      "index": 473,
+      "word": "an",
+      "start": 167.347,
+      "end": 167.427,
+      "punctuation": false
+    },
+    {
+      "index": 474,
+      "word": "inference",
+      "start": 167.427,
+      "end": 167.946,
+      "punctuation": false
+    },
+    {
+      "index": 475,
+      "word": ".",
+      "start": 167.946,
+      "end": 168.614,
+      "punctuation": true
+    },
+    {
+      "index": 476,
+      "word": "It",
+      "start": 168.614,
+      "end": 168.889,
+      "punctuation": false
+    },
+    {
+      "index": 477,
+      "word": "closes",
+      "start": 168.889,
+      "end": 169.272,
+      "punctuation": false
+    },
+    {
+      "index": 478,
+      "word": "with",
+      "start": 169.272,
+      "end": 169.526,
+      "punctuation": false
+    },
+    {
+      "index": 479,
+      "word": "concrete",
+      "start": 169.526,
+      "end": 170.12,
+      "punctuation": false
+    },
+    {
+      "index": 480,
+      "word": "next",
+      "start": 170.12,
+      "end": 170.434,
+      "punctuation": false
+    },
+    {
+      "index": 481,
+      "word": "steps",
+      "start": 170.434,
+      "end": 170.771,
+      "punctuation": false
+    },
+    {
+      "index": 482,
+      "word": ".",
+      "start": 170.771,
+      "end": 171.235,
+      "punctuation": true
+    },
+    {
+      "index": 483,
+      "word": "The",
+      "start": 171.235,
+      "end": 171.803,
+      "punctuation": false
+    },
+    {
+      "index": 484,
+      "word": "second",
+      "start": 171.803,
+      "end": 172.138,
+      "punctuation": false
+    },
+    {
+      "index": 485,
+      "word": "demo",
+      "start": 172.138,
+      "end": 172.431,
+      "punctuation": false
+    },
+    {
+      "index": 486,
+      "word": "is",
+      "start": 172.431,
+      "end": 172.564,
+      "punctuation": false
+    },
+    {
+      "index": 487,
+      "word": "about",
+      "start": 172.564,
+      "end": 172.86,
+      "punctuation": false
+    },
+    {
+      "index": 488,
+      "word": "knowledge",
+      "start": 172.86,
+      "end": 173.373,
+      "punctuation": false
+    },
+    {
+      "index": 489,
+      "word": ",",
+      "start": 173.373,
+      "end": 173.6,
+      "punctuation": true
+    },
+    {
+      "index": 490,
+      "word": "not",
+      "start": 173.6,
+      "end": 173.843,
+      "punctuation": false
+    },
+    {
+      "index": 491,
+      "word": "an",
+      "start": 173.843,
+      "end": 174.023,
+      "punctuation": false
+    },
+    {
+      "index": 492,
+      "word": "incident",
+      "start": 174.023,
+      "end": 174.49,
+      "punctuation": false
+    },
+    {
+      "index": 493,
+      "word": ".",
+      "start": 174.49,
+      "end": 175.263,
+      "punctuation": true
+    },
+    {
+      "index": 494,
+      "word": "The",
+      "start": 175.263,
+      "end": 175.47,
+      "punctuation": false
+    },
+    {
+      "index": 495,
+      "word": "analyst",
+      "start": 175.47,
+      "end": 175.899,
+      "punctuation": false
+    },
+    {
+      "index": 496,
+      "word": "asks",
+      "start": 175.899,
+      "end": 176.304,
+      "punctuation": false
+    },
+    {
+      "index": 497,
+      "word": ":",
+      "start": 176.304,
+      "end": 176.566,
+      "punctuation": true
+    },
+    {
+      "index": 498,
+      "word": "now",
+      "start": 176.566,
+      "end": 176.857,
+      "punctuation": false
+    },
+    {
+      "index": 499,
+      "word": "please",
+      "start": 176.857,
+      "end": 177.199,
+      "punctuation": false
+    },
+    {
+      "index": 500,
+      "word": "tell",
+      "start": 177.199,
+      "end": 177.403,
+      "punctuation": false
+    },
+    {
+      "index": 501,
+      "word": "me",
+      "start": 177.403,
+      "end": 177.582,
+      "punctuation": false
+    },
+    {
+      "index": 502,
+      "word": "how",
+      "start": 177.582,
+      "end": 177.8,
+      "punctuation": false
+    },
+    {
+      "index": 503,
+      "word": "M",
+      "start": 177.8,
+      "end": 178.03,
+      "punctuation": false
+    },
+    {
+      "index": 504,
+      "word": "B",
+      "start": 178.03,
+      "end": 178.208,
+      "punctuation": false
+    },
+    {
+      "index": 505,
+      "word": "S",
+      "start": 178.208,
+      "end": 178.435,
+      "punctuation": false
+    },
+    {
+      "index": 506,
+      "word": "is",
+      "start": 178.435,
+      "end": 178.624,
+      "punctuation": false
+    },
+    {
+      "index": 507,
+      "word": "working",
+      "start": 178.624,
+      "end": 178.935,
+      "punctuation": false
+    },
+    {
+      "index": 508,
+      "word": "in",
+      "start": 178.935,
+      "end": 179.167,
+      "punctuation": false
+    },
+    {
+      "index": 509,
+      "word": "Prism",
+      "start": 179.167,
+      "end": 179.541,
+      "punctuation": false
+    },
+    {
+      "index": 510,
+      "word": ".",
+      "start": 179.541,
+      "end": 180.552,
+      "punctuation": true
+    },
+    {
+      "index": 511,
+      "word": "Prism",
+      "start": 180.552,
+      "end": 180.898,
+      "punctuation": false
+    },
+    {
+      "index": 512,
+      "word": "is",
+      "start": 180.898,
+      "end": 181.055,
+      "punctuation": false
+    },
+    {
+      "index": 513,
+      "word": "a",
+      "start": 181.055,
+      "end": 181.164,
+      "punctuation": false
+    },
+    {
+      "index": 514,
+      "word": "legacy",
+      "start": 181.164,
+      "end": 181.62,
+      "punctuation": false
+    },
+    {
+      "index": 515,
+      "word": "system",
+      "start": 181.62,
+      "end": 182.04,
+      "punctuation": false
+    },
+    {
+      "index": 516,
+      "word": "with",
+      "start": 182.04,
+      "end": 182.272,
+      "punctuation": false
+    },
+    {
+      "index": 517,
+      "word": "little",
+      "start": 182.272,
+      "end": 182.622,
+      "punctuation": false
+    },
+    {
+      "index": 518,
+      "word": "current",
+      "start": 182.622,
+      "end": 182.992,
+      "punctuation": false
+    },
+    {
+      "index": 519,
+      "word": "documentation",
+      "start": 182.992,
+      "end": 183.734,
+      "punctuation": false
+    },
+    {
+      "index": 520,
+      "word": ",",
+      "start": 183.734,
+      "end": 184.237,
+      "punctuation": true
+    },
+    {
+      "index": 521,
+      "word": "so",
+      "start": 184.237,
+      "end": 184.503,
+      "punctuation": false
+    },
+    {
+      "index": 522,
+      "word": "this",
+      "start": 184.503,
+      "end": 184.712,
+      "punctuation": false
+    },
+    {
+      "index": 523,
+      "word": "question",
+      "start": 184.712,
+      "end": 185.143,
+      "punctuation": false
+    },
+    {
+      "index": 524,
+      "word": "would",
+      "start": 185.143,
+      "end": 185.352,
+      "punctuation": false
+    },
+    {
+      "index": 525,
+      "word": "normally",
+      "start": 185.352,
+      "end": 185.753,
+      "punctuation": false
+    },
+    {
+      "index": 526,
+      "word": "need",
+      "start": 185.753,
+      "end": 186.028,
+      "punctuation": false
+    },
+    {
+      "index": 527,
+      "word": "a",
+      "start": 186.028,
+      "end": 186.189,
+      "punctuation": false
+    },
+    {
+      "index": 528,
+      "word": "senior",
+      "start": 186.189,
+      "end": 186.545,
+      "punctuation": false
+    },
+    {
+      "index": 529,
+      "word": "developer",
+      "start": 186.545,
+      "end": 187.018,
+      "punctuation": false
+    },
+    {
+      "index": 530,
+      "word": ".",
+      "start": 187.018,
+      "end": 187.14,
+      "punctuation": true
+    },
+    {
+      "index": 531,
+      "word": "The",
+      "start": 187.84,
+      "end": 188.055,
+      "punctuation": false
+    },
+    {
+      "index": 532,
+      "word": "Prism",
+      "start": 188.055,
+      "end": 188.428,
+      "punctuation": false
+    },
+    {
+      "index": 533,
+      "word": "troubleshooter",
+      "start": 188.428,
+      "end": 189.154,
+      "punctuation": false
+    },
+    {
+      "index": 534,
+      "word": "follows",
+      "start": 189.154,
+      "end": 189.628,
+      "punctuation": false
+    },
+    {
+      "index": 535,
+      "word": "the",
+      "start": 189.628,
+      "end": 189.863,
+      "punctuation": false
+    },
+    {
+      "index": 536,
+      "word": "real",
+      "start": 189.863,
+      "end": 190.255,
+      "punctuation": false
+    },
+    {
+      "index": 537,
+      "word": "runtime",
+      "start": 190.255,
+      "end": 190.794,
+      "punctuation": false
+    },
+    {
+      "index": 538,
+      "word": "path",
+      "start": 190.794,
+      "end": 191.287,
+      "punctuation": false
+    },
+    {
+      "index": 539,
+      "word": ".",
+      "start": 191.287,
+      "end": 191.693,
+      "punctuation": true
+    },
+    {
+      "index": 540,
+      "word": "It",
+      "start": 191.693,
+      "end": 191.981,
+      "punctuation": false
+    },
+    {
+      "index": 541,
+      "word": "confirms",
+      "start": 191.981,
+      "end": 192.53,
+      "punctuation": false
+    },
+    {
+      "index": 542,
+      "word": "that",
+      "start": 192.53,
+      "end": 192.692,
+      "punctuation": false
+    },
+    {
+      "index": 543,
+      "word": "the",
+      "start": 192.692,
+      "end": 192.852,
+      "punctuation": false
+    },
+    {
+      "index": 544,
+      "word": "M",
+      "start": 192.852,
+      "end": 193.074,
+      "punctuation": false
+    },
+    {
+      "index": 545,
+      "word": "B",
+      "start": 193.074,
+      "end": 193.261,
+      "punctuation": false
+    },
+    {
+      "index": 546,
+      "word": "S",
+      "start": 193.261,
+      "end": 193.51,
+      "punctuation": false
+    },
+    {
+      "index": 547,
+      "word": "engine",
+      "start": 193.51,
+      "end": 193.925,
+      "punctuation": false
+    },
+    {
+      "index": 548,
+      "word": "always",
+      "start": 193.925,
+      "end": 194.454,
+      "punctuation": false
+    },
+    {
+      "index": 549,
+      "word": "uses",
+      "start": 194.454,
+      "end": 194.86,
+      "punctuation": false
+    },
+    {
+      "index": 550,
+      "word": "one",
+      "start": 194.86,
+      "end": 195.195,
+      "punctuation": false
+    },
+    {
+      "index": 551,
+      "word": "controller",
+      "start": 195.195,
+      "end": 195.734,
+      "punctuation": false
+    },
+    {
+      "index": 552,
+      "word": "and",
+      "start": 195.734,
+      "end": 196.24,
+      "punctuation": false
+    },
+    {
+      "index": 553,
+      "word": "prices",
+      "start": 196.24,
+      "end": 196.66,
+      "punctuation": false
+    },
+    {
+      "index": 554,
+      "word": "locally",
+      "start": 196.66,
+      "end": 197.166,
+      "punctuation": false
+    },
+    {
+      "index": 555,
+      "word": ",",
+      "start": 197.166,
+      "end": 197.413,
+      "punctuation": true
+    },
+    {
+      "index": 556,
+      "word": "without",
+      "start": 197.413,
+      "end": 197.801,
+      "punctuation": false
+    },
+    {
+      "index": 557,
+      "word": "Numerix",
+      "start": 197.801,
+      "end": 198.343,
+      "punctuation": false
+    },
+    {
+      "index": 558,
+      "word": ".",
+      "start": 198.343,
+      "end": 199.046,
+      "punctuation": true
+    },
+    {
+      "index": 559,
+      "word": "It",
+      "start": 199.046,
+      "end": 199.272,
+      "punctuation": false
+    },
+    {
+      "index": 560,
+      "word": "shows",
+      "start": 199.272,
+      "end": 199.563,
+      "punctuation": false
+    },
+    {
+      "index": 561,
+      "word": "how",
+      "start": 199.563,
+      "end": 199.777,
+      "punctuation": false
+    },
+    {
+      "index": 562,
+      "word": "the",
+      "start": 199.777,
+      "end": 199.875,
+      "punctuation": false
+    },
+    {
+      "index": 563,
+      "word": "bond",
+      "start": 199.875,
+      "end": 200.236,
+      "punctuation": false
+    },
+    {
+      "index": 564,
+      "word": "staging",
+      "start": 200.236,
+      "end": 200.64,
+      "punctuation": false
+    },
+    {
+      "index": 565,
+      "word": "procedure",
+      "start": 200.64,
+      "end": 201.24,
+      "punctuation": false
+    },
+    {
+      "index": 566,
+      "word": "selects",
+      "start": 201.24,
+      "end": 201.648,
+      "punctuation": false
+    },
+    {
+      "index": 567,
+      "word": "Canadian",
+      "start": 201.648,
+      "end": 202.196,
+      "punctuation": false
+    },
+    {
+      "index": 568,
+      "word": "mortgage",
+      "start": 202.196,
+      "end": 202.616,
+      "punctuation": false
+    },
+    {
+      "index": 569,
+      "word": "pools",
+      "start": 202.616,
+      "end": 203.059,
+      "punctuation": false
+    },
+    {
+      "index": 570,
+      "word": ",",
+      "start": 203.059,
+      "end": 203.281,
+      "punctuation": true
+    },
+    {
+      "index": 571,
+      "word": "and",
+      "start": 203.281,
+      "end": 203.624,
+      "punctuation": false
+    },
+    {
+      "index": 572,
+      "word": "flags",
+      "start": 203.624,
+      "end": 203.992,
+      "punctuation": false
+    },
+    {
+      "index": 573,
+      "word": "an",
+      "start": 203.992,
+      "end": 204.166,
+      "punctuation": false
+    },
+    {
+      "index": 574,
+      "word": "important",
+      "start": 204.166,
+      "end": 204.592,
+      "punctuation": false
+    },
+    {
+      "index": 575,
+      "word": "exception",
+      "start": 204.592,
+      "end": 205.146,
+      "punctuation": false
+    },
+    {
+      "index": 576,
+      "word": ":",
+      "start": 205.146,
+      "end": 205.791,
+      "punctuation": true
+    },
+    {
+      "index": 577,
+      "word": "positions",
+      "start": 205.791,
+      "end": 206.314,
+      "punctuation": false
+    },
+    {
+      "index": 578,
+      "word": "linked",
+      "start": 206.314,
+      "end": 206.659,
+      "punctuation": false
+    },
+    {
+      "index": 579,
+      "word": "to",
+      "start": 206.659,
+      "end": 206.773,
+      "punctuation": false
+    },
+    {
+      "index": 580,
+      "word": "the",
+      "start": 206.773,
+      "end": 206.921,
+      "punctuation": false
+    },
+    {
+      "index": 581,
+      "word": "retired",
+      "start": 206.921,
+      "end": 207.378,
+      "punctuation": false
+    },
+    {
+      "index": 582,
+      "word": "Seedor",
+      "start": 207.378,
+      "end": 207.822,
+      "punctuation": false
+    },
+    {
+      "index": 583,
+      "word": "rate",
+      "start": 207.822,
+      "end": 208.057,
+      "punctuation": false
+    },
+    {
+      "index": 584,
+      "word": "are",
+      "start": 208.057,
+      "end": 208.315,
+      "punctuation": false
+    },
+    {
+      "index": 585,
+      "word": "rerouted",
+      "start": 208.315,
+      "end": 208.882,
+      "punctuation": false
+    },
+    {
+      "index": 586,
+      "word": "to",
+      "start": 208.882,
+      "end": 209.096,
+      "punctuation": false
+    },
+    {
+      "index": 587,
+      "word": "the",
+      "start": 209.096,
+      "end": 209.167,
+      "punctuation": false
+    },
+    {
+      "index": 588,
+      "word": "bond",
+      "start": 209.167,
+      "end": 209.473,
+      "punctuation": false
+    },
+    {
+      "index": 589,
+      "word": "engine",
+      "start": 209.473,
+      "end": 209.839,
+      "punctuation": false
+    },
+    {
+      "index": 590,
+      "word": ".",
+      "start": 209.839,
+      "end": 210.611,
+      "punctuation": true
+    },
+    {
+      "index": 591,
+      "word": "Then",
+      "start": 210.611,
+      "end": 210.963,
+      "punctuation": false
+    },
+    {
+      "index": 592,
+      "word": "it",
+      "start": 210.963,
+      "end": 211.127,
+      "punctuation": false
+    },
+    {
+      "index": 593,
+      "word": "explains",
+      "start": 211.127,
+      "end": 211.53,
+      "punctuation": false
+    },
+    {
+      "index": 594,
+      "word": "the",
+      "start": 211.53,
+      "end": 211.716,
+      "punctuation": false
+    },
+    {
+      "index": 595,
+      "word": "model",
+      "start": 211.716,
+      "end": 212.044,
+      "punctuation": false
+    },
+    {
+      "index": 596,
+      "word": "in",
+      "start": 212.044,
+      "end": 212.215,
+      "punctuation": false
+    },
+    {
+      "index": 597,
+      "word": "plain",
+      "start": 212.215,
+      "end": 212.52,
+      "punctuation": false
+    },
+    {
+      "index": 598,
+      "word": "English",
+      "start": 212.52,
+      "end": 212.905,
+      "punctuation": false
+    },
+    {
+      "index": 599,
+      "word": ":",
+      "start": 212.905,
+      "end": 213.367,
+      "punctuation": true
+    },
+    {
+      "index": 600,
+      "word": "thirty",
+      "start": 213.367,
+      "end": 213.68,
+      "punctuation": false
+    },
+    {
+      "index": 601,
+      "word": "-",
+      "start": 213.68,
+      "end": 213.76,
+      "punctuation": true
+    },
+    {
+      "index": 602,
+      "word": "five",
+      "start": 213.76,
+      "end": 214.112,
+      "punctuation": false
+    },
+    {
+      "index": 603,
+      "word": "years",
+      "start": 214.112,
+      "end": 214.399,
+      "punctuation": false
+    },
+    {
+      "index": 604,
+      "word": "of",
+      "start": 214.399,
+      "end": 214.604,
+      "punctuation": false
+    },
+    {
+      "index": 605,
+      "word": "monthly",
+      "start": 214.604,
+      "end": 214.99,
+      "punctuation": false
+    },
+    {
+      "index": 606,
+      "word": "cash",
+      "start": 214.99,
+      "end": 215.365,
+      "punctuation": false
+    },
+    {
+      "index": 607,
+      "word": "flows",
+      "start": 215.365,
+      "end": 215.84,
+      "punctuation": false
+    },
+    {
+      "index": 608,
+      "word": ",",
+      "start": 215.84,
+      "end": 216.1,
+      "punctuation": true
+    },
+    {
+      "index": 609,
+      "word": "with",
+      "start": 216.1,
+      "end": 216.376,
+      "punctuation": false
+    },
+    {
+      "index": 610,
+      "word": "prepayment",
+      "start": 216.376,
+      "end": 216.953,
+      "punctuation": false
+    },
+    {
+      "index": 611,
+      "word": "and",
+      "start": 216.953,
+      "end": 217.17,
+      "punctuation": false
+    },
+    {
+      "index": 612,
+      "word": "liquidation",
+      "start": 217.17,
+      "end": 217.652,
+      "punctuation": false
+    },
+    {
+      "index": 613,
+      "word": "assumptions",
+      "start": 217.652,
+      "end": 218.177,
+      "punctuation": false
+    },
+    {
+      "index": 614,
+      "word": ",",
+      "start": 218.177,
+      "end": 218.825,
+      "punctuation": true
+    },
+    {
+      "index": 615,
+      "word": "discounted",
+      "start": 218.825,
+      "end": 219.347,
+      "punctuation": false
+    },
+    {
+      "index": 616,
+      "word": "on",
+      "start": 219.347,
+      "end": 219.538,
+      "punctuation": false
+    },
+    {
+      "index": 617,
+      "word": "the",
+      "start": 219.538,
+      "end": 219.68,
+      "punctuation": false
+    },
+    {
+      "index": 618,
+      "word": "Canada",
+      "start": 219.68,
+      "end": 220.04,
+      "punctuation": false
+    },
+    {
+      "index": 619,
+      "word": "Mortgage",
+      "start": 220.04,
+      "end": 220.409,
+      "punctuation": false
+    },
+    {
+      "index": 620,
+      "word": "Bond",
+      "start": 220.409,
+      "end": 220.776,
+      "punctuation": false
+    },
+    {
+      "index": 621,
+      "word": "curve",
+      "start": 220.776,
+      "end": 221.209,
+      "punctuation": false
+    },
+    {
+      "index": 622,
+      "word": "plus",
+      "start": 221.209,
+      "end": 221.485,
+      "punctuation": false
+    },
+    {
+      "index": 623,
+      "word": "a",
+      "start": 221.485,
+      "end": 221.666,
+      "punctuation": false
+    },
+    {
+      "index": 624,
+      "word": "spread",
+      "start": 221.666,
+      "end": 222.036,
+      "punctuation": false
+    },
+    {
+      "index": 625,
+      "word": ".",
+      "start": 222.036,
+      "end": 222.912,
+      "punctuation": true
+    },
+    {
+      "index": 626,
+      "word": "It",
+      "start": 222.912,
+      "end": 223.149,
+      "punctuation": false
+    },
+    {
+      "index": 627,
+      "word": "finishes",
+      "start": 223.149,
+      "end": 223.569,
+      "punctuation": false
+    },
+    {
+      "index": 628,
+      "word": "with",
+      "start": 223.569,
+      "end": 223.781,
+      "punctuation": false
+    },
+    {
+      "index": 629,
+      "word": "a",
+      "start": 223.781,
+      "end": 223.872,
+      "punctuation": false
+    },
+    {
+      "index": 630,
+      "word": "lineage",
+      "start": 223.872,
+      "end": 224.287,
+      "punctuation": false
+    },
+    {
+      "index": 631,
+      "word": "diagram",
+      "start": 224.287,
+      "end": 224.874,
+      "punctuation": false
+    },
+    {
+      "index": 632,
+      "word": ",",
+      "start": 224.874,
+      "end": 224.948,
+      "punctuation": true
+    },
+    {
+      "index": 633,
+      "word": "citing",
+      "start": 224.948,
+      "end": 225.285,
+      "punctuation": false
+    },
+    {
+      "index": 634,
+      "word": "the",
+      "start": 225.285,
+      "end": 225.475,
+      "punctuation": false
+    },
+    {
+      "index": 635,
+      "word": "exact",
+      "start": 225.475,
+      "end": 225.946,
+      "punctuation": false
+    },
+    {
+      "index": 636,
+      "word": "stored",
+      "start": 225.946,
+      "end": 226.31,
+      "punctuation": false
+    },
+    {
+      "index": 637,
+      "word": "procedures",
+      "start": 226.31,
+      "end": 226.821,
+      "punctuation": false
+    },
+    {
+      "index": 638,
+      "word": "as",
+      "start": 226.821,
+      "end": 227.097,
+      "punctuation": false
+    },
+    {
+      "index": 639,
+      "word": "evidence",
+      "start": 227.097,
+      "end": 227.49,
+      "punctuation": false
+    },
+    {
+      "index": 640,
+      "word": ".",
+      "start": 227.49,
+      "end": 227.84,
+      "punctuation": true
+    },
+    {
+      "index": 641,
+      "word": "To",
+      "start": 228.54,
+      "end": 228.729,
+      "punctuation": false
+    },
+    {
+      "index": 642,
+      "word": "sum",
+      "start": 228.729,
+      "end": 228.917,
+      "punctuation": false
+    },
+    {
+      "index": 643,
+      "word": "up",
+      "start": 228.917,
+      "end": 229.189,
+      "punctuation": false
+    },
+    {
+      "index": 644,
+      "word": ",",
+      "start": 229.189,
+      "end": 229.466,
+      "punctuation": true
+    },
+    {
+      "index": 645,
+      "word": "the",
+      "start": 229.466,
+      "end": 229.702,
+      "punctuation": false
+    },
+    {
+      "index": 646,
+      "word": "troubleshooter",
+      "start": 229.702,
+      "end": 230.325,
+      "punctuation": false
+    },
+    {
+      "index": 647,
+      "word": "gives",
+      "start": 230.325,
+      "end": 230.602,
+      "punctuation": false
+    },
+    {
+      "index": 648,
+      "word": "business",
+      "start": 230.602,
+      "end": 231.034,
+      "punctuation": false
+    },
+    {
+      "index": 649,
+      "word": "analysts",
+      "start": 231.034,
+      "end": 231.597,
+      "punctuation": false
+    },
+    {
+      "index": 650,
+      "word": "self",
+      "start": 231.597,
+      "end": 232.22,
+      "punctuation": false
+    },
+    {
+      "index": 651,
+      "word": "-",
+      "start": 232.22,
+      "end": 232.3,
+      "punctuation": true
+    },
+    {
+      "index": 652,
+      "word": "service",
+      "start": 232.3,
+      "end": 232.497,
+      "punctuation": false
+    },
+    {
+      "index": 653,
+      "word": "access",
+      "start": 232.497,
+      "end": 233.014,
+      "punctuation": false
+    },
+    {
+      "index": 654,
+      "word": "to",
+      "start": 233.014,
+      "end": 233.224,
+      "punctuation": false
+    },
+    {
+      "index": 655,
+      "word": "production",
+      "start": 233.224,
+      "end": 233.634,
+      "punctuation": false
+    },
+    {
+      "index": 656,
+      "word": "knowledge",
+      "start": 233.634,
+      "end": 234.135,
+      "punctuation": false
+    },
+    {
+      "index": 657,
+      "word": ".",
+      "start": 234.135,
+      "end": 234.58,
+      "punctuation": true
+    },
+    {
+      "index": 658,
+      "word": "It",
+      "start": 234.58,
+      "end": 234.874,
+      "punctuation": false
+    },
+    {
+      "index": 659,
+      "word": "is",
+      "start": 234.874,
+      "end": 235.045,
+      "punctuation": false
+    },
+    {
+      "index": 660,
+      "word": "grounded",
+      "start": 235.045,
+      "end": 235.458,
+      "punctuation": false
+    },
+    {
+      "index": 661,
+      "word": "in",
+      "start": 235.458,
+      "end": 235.668,
+      "punctuation": false
+    },
+    {
+      "index": 662,
+      "word": "our",
+      "start": 235.668,
+      "end": 235.842,
+      "punctuation": false
+    },
+    {
+      "index": 663,
+      "word": "own",
+      "start": 235.842,
+      "end": 236.144,
+      "punctuation": false
+    },
+    {
+      "index": 664,
+      "word": "code",
+      "start": 236.144,
+      "end": 236.518,
+      "punctuation": false
+    },
+    {
+      "index": 665,
+      "word": "and",
+      "start": 236.518,
+      "end": 236.746,
+      "punctuation": false
+    },
+    {
+      "index": 666,
+      "word": "data",
+      "start": 236.746,
+      "end": 237.08,
+      "punctuation": false
+    },
+    {
+      "index": 667,
+      "word": ",",
+      "start": 237.08,
+      "end": 237.519,
+      "punctuation": true
+    },
+    {
+      "index": 668,
+      "word": "transparent",
+      "start": 237.519,
+      "end": 238.217,
+      "punctuation": false
+    },
+    {
+      "index": 669,
+      "word": "at",
+      "start": 238.217,
+      "end": 238.442,
+      "punctuation": false
+    },
+    {
+      "index": 670,
+      "word": "every",
+      "start": 238.442,
+      "end": 238.785,
+      "punctuation": false
+    },
+    {
+      "index": 671,
+      "word": "step",
+      "start": 238.785,
+      "end": 239.155,
+      "punctuation": false
+    },
+    {
+      "index": 672,
+      "word": ",",
+      "start": 239.155,
+      "end": 239.294,
+      "punctuation": true
+    },
+    {
+      "index": 673,
+      "word": "and",
+      "start": 239.294,
+      "end": 239.575,
+      "punctuation": false
+    },
+    {
+      "index": 674,
+      "word": "safe",
+      "start": 239.575,
+      "end": 239.906,
+      "punctuation": false
+    },
+    {
+      "index": 675,
+      "word": "by",
+      "start": 239.906,
+      "end": 240.127,
+      "punctuation": false
+    },
+    {
+      "index": 676,
+      "word": "design",
+      "start": 240.127,
+      "end": 240.606,
+      "punctuation": false
+    },
+    {
+      "index": 677,
+      "word": ".",
+      "start": 240.606,
+      "end": 241.248,
+      "punctuation": true
+    },
+    {
+      "index": 678,
+      "word": "It",
+      "start": 241.248,
+      "end": 241.462,
+      "punctuation": false
+    },
+    {
+      "index": 679,
+      "word": "does",
+      "start": 241.462,
+      "end": 241.658,
+      "punctuation": false
+    },
+    {
+      "index": 680,
+      "word": "not",
+      "start": 241.658,
+      "end": 241.92,
+      "punctuation": false
+    },
+    {
+      "index": 681,
+      "word": "stop",
+      "start": 241.92,
+      "end": 242.22,
+      "punctuation": false
+    },
+    {
+      "index": 682,
+      "word": "at",
+      "start": 242.22,
+      "end": 242.338,
+      "punctuation": false
+    },
+    {
+      "index": 683,
+      "word": "a",
+      "start": 242.338,
+      "end": 242.46,
+      "punctuation": false
+    },
+    {
+      "index": 684,
+      "word": "success",
+      "start": 242.46,
+      "end": 242.875,
+      "punctuation": false
+    },
+    {
+      "index": 685,
+      "word": "flag",
+      "start": 242.875,
+      "end": 243.319,
+      "punctuation": false
+    },
+    {
+      "index": 686,
+      "word": ";",
+      "start": 243.319,
+      "end": 243.422,
+      "punctuation": true
+    },
+    {
+      "index": 687,
+      "word": "it",
+      "start": 243.422,
+      "end": 243.64,
+      "punctuation": false
+    },
+    {
+      "index": 688,
+      "word": "keeps",
+      "start": 243.64,
+      "end": 244.022,
+      "punctuation": false
+    },
+    {
+      "index": 689,
+      "word": "digging",
+      "start": 244.022,
+      "end": 244.45,
+      "punctuation": false
+    },
+    {
+      "index": 690,
+      "word": "until",
+      "start": 244.45,
+      "end": 244.758,
+      "punctuation": false
+    },
+    {
+      "index": 691,
+      "word": "the",
+      "start": 244.758,
+      "end": 244.903,
+      "punctuation": false
+    },
+    {
+      "index": 692,
+      "word": "evidence",
+      "start": 244.903,
+      "end": 245.27,
+      "punctuation": false
+    },
+    {
+      "index": 693,
+      "word": "is",
+      "start": 245.27,
+      "end": 245.514,
+      "punctuation": false
+    },
+    {
+      "index": 694,
+      "word": "clear",
+      "start": 245.514,
+      "end": 245.892,
+      "punctuation": false
+    },
+    {
+      "index": 695,
+      "word": ".",
+      "start": 245.892,
+      "end": 246.643,
+      "punctuation": true
+    },
+    {
+      "index": 696,
+      "word": "That",
+      "start": 246.643,
+      "end": 246.921,
+      "punctuation": false
+    },
+    {
+      "index": 697,
+      "word": "cuts",
+      "start": 246.921,
+      "end": 247.24,
+      "punctuation": false
+    },
+    {
+      "index": 698,
+      "word": "investigation",
+      "start": 247.24,
+      "end": 247.939,
+      "punctuation": false
+    },
+    {
+      "index": 699,
+      "word": "time",
+      "start": 247.939,
+      "end": 248.283,
+      "punctuation": false
+    },
+    {
+      "index": 700,
+      "word": "from",
+      "start": 248.283,
+      "end": 248.498,
+      "punctuation": false
+    },
+    {
+      "index": 701,
+      "word": "hours",
+      "start": 248.498,
+      "end": 248.931,
+      "punctuation": false
+    },
+    {
+      "index": 702,
+      "word": "to",
+      "start": 248.931,
+      "end": 249.143,
+      "punctuation": false
+    },
+    {
+      "index": 703,
+      "word": "minutes",
+      "start": 249.143,
+      "end": 249.499,
+      "punctuation": false
+    },
+    {
+      "index": 704,
+      "word": "and",
+      "start": 249.499,
+      "end": 250.036,
+      "punctuation": false
+    },
+    {
+      "index": 705,
+      "word": "frees",
+      "start": 250.036,
+      "end": 250.382,
+      "punctuation": false
+    },
+    {
+      "index": 706,
+      "word": "developers",
+      "start": 250.382,
+      "end": 250.87,
+      "punctuation": false
+    },
+    {
+      "index": 707,
+      "word": "for",
+      "start": 250.87,
+      "end": 251.147,
+      "punctuation": false
+    },
+    {
+      "index": 708,
+      "word": "other",
+      "start": 251.147,
+      "end": 251.318,
+      "punctuation": false
+    },
+    {
+      "index": 709,
+      "word": "work",
+      "start": 251.318,
+      "end": 251.727,
+      "punctuation": false
+    },
+    {
+      "index": 710,
+      "word": ".",
+      "start": 251.727,
+      "end": 252.398,
+      "punctuation": true
+    },
+    {
+      "index": 711,
+      "word": "Thank",
+      "start": 252.398,
+      "end": 252.601,
+      "punctuation": false
+    },
+    {
+      "index": 712,
+      "word": "you",
+      "start": 252.601,
+      "end": 252.796,
+      "punctuation": false
+    },
+    {
+      "index": 713,
+      "word": "for",
+      "start": 252.796,
+      "end": 252.969,
+      "punctuation": false
+    },
+    {
+      "index": 714,
+      "word": "watching",
+      "start": 252.969,
+      "end": 253.302,
+      "punctuation": false
+    },
+    {
+      "index": 715,
+      "word": ".",
+      "start": 253.302,
+      "end": 253.42,
+      "punctuation": true
+    }
+  ]
+}
